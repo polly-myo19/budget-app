@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Копилка — фонды и цели</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--border:#e7e3da;--text:#1c1b18;--muted:#7a756c;--amber:#f59e0b;--amber-soft:#fde6b8;--green:#0f9d74;--green-soft:#d9f2e6;--pink:#e11d48;--dark:#1c1b18}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:60px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.green{color:var(--green)}
+.orange{color:#d97706}
+.red{color:var(--pink)}
+.sync-banner{background:#fff3cd;color:#664d03;padding:10px 20px;font-size:13px;border-bottom:1px solid #ffe69c}
+.topbar{display:flex;align-items:center;gap:20px;padding:14px 28px;background:#fbfaf7;border-bottom:1px solid var(--border);flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:22px}
+.brand h1{margin:0;font-size:18px}
+.subtitle{font-size:12px;color:var(--muted)}
+.top-stats{display:flex;gap:24px;margin-left:auto}
+.stat-label{font-size:11px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.top-stats strong{font-size:16px;display:block}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.asof-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.asof-label input{border:1px solid var(--border);border-radius:10px;padding:6px 8px;font-family:inherit;font-size:13px}
+.btn{border:1px solid transparent;border-radius:12px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-light{background:#fff;border-color:var(--border);color:var(--text)}
+.btn-white{background:#fff;color:var(--text)}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:9px}
+.subnav{display:flex;align-items:center;gap:8px;padding:10px 28px;background:#fbfaf7;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.pill{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.pill.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.spacer{flex:1}
+.sync-indicator{font-size:12px;color:var(--green)}
+.container{max-width:1320px;margin:0 auto;padding:22px 28px}
+.tab-section{display:none}
+.tab-section.active{display:block}
+.section-head{margin-bottom:18px}
+.section-head h2{margin:0 0 4px;font-size:24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.big-num{font-size:26px;font-weight:800;margin:6px 0 2px}
+.income-banner{background:var(--dark);color:#fff;border-radius:18px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.banner-label{color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.05em}
+.banner-sum{font-size:30px;font-weight:800;margin:4px 0}
+.banner-sub{font-size:13px;color:#cfcbc2;margin-bottom:10px}
+.banner-actions{display:flex;gap:10px;flex-wrap:wrap}
+.progress{height:7px;background:#e5e1d8;border-radius:999px;overflow:hidden;margin:6px 0}
+.progress.dark-track{background:#3a3832;width:300px;max-width:100%}
+.progress-fill{height:100%;border-radius:999px;background:var(--amber)}
+.panel{margin-bottom:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel-head h3{margin:0;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.groups-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.group-mini{background:#faf9f6;border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.group-mini-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+.group-mini-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:4px 0}
+.group-mini-row strong{font-size:15px;color:var(--text)}
+.groups-detailed{display:flex;flex-direction:column;gap:26px}
+.group-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px}
+.group-section-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.funds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fund-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:.15s}
+.fund-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.fund-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.fund-name{font-weight:700;font-size:13.5px;line-height:1.25}
+.badge{font-size:11px;padding:2px 7px;border-radius:999px;background:#eceae4;color:#555;white-space:nowrap}
+.badge.ok{background:var(--green-soft);color:#065f46}
+.badge.warn{background:var(--amber-soft);color:#92400e}
+.fund-event{font-size:11.5px}
+.fund-sum{font-size:18px;font-weight:800;margin:4px 0 0}
+.fund-plan{font-size:11.5px;color:var(--muted);margin-top:2px}
+.fund-actions{display:flex;gap:6px;margin-top:8px}
+.fund-actions .btn{flex:1}
+.expenses-list{display:flex;flex-direction:column;gap:8px}
+.expense-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#faf9f6;border:1px solid var(--border);border-radius:12px;gap:12px;font-size:13px}
+.forecast-scroll{overflow:auto;max-height:70vh}
+table.forecast{border-collapse:collapse;width:100%;font-size:12px}
+table.forecast th,table.forecast td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:right;white-space:nowrap}
+table.forecast th:first-child,table.forecast td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:230px}
+table.forecast thead th{position:sticky;top:0;background:#faf9f6;z-index:2}
+table.forecast td.zero{color:#c0bbb0}
+table.forecast tr.group-row td{font-weight:700;background:#faf9f6}
+table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:100;padding:16px}
+.modal-box{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
+.modal-box h3{margin-top:0}
+.modal-box label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-top:8px}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:9px 10px;margin-top:4px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:800px){.grid-2{grid-template-columns:1fr}.topbar,.subnav,.container{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div id="sync-banner" class="sync-banner hidden"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🐷</div>
+    <div>
+      <h1>Копилка</h1>
+      <div class="subtitle" id="header-subtitle">семейные фонды</div>
+    </div>
+  </div>
+  <div class="top-stats">
+    <div><span class="stat-label">В ФОНДАХ</span><strong id="top-total-funds" class="green">0 ₽</strong></div>
+    <div><span class="stat-label">СВОБОДНО</span><strong id="top-free" class="orange">0 ₽</strong></div>
+    <div><span class="stat-label">ПОТРАЧЕНО</span><strong id="top-spent" class="red">0 ₽</strong></div>
+  </div>
+  <div class="top-actions">
+    <label class="asof-label">Дата расчёта: <input type="month" id="asof-month"></label>
+    <button class="btn btn-light" id="btn-today">Сегодня</button>
+    <button class="btn btn-light" id="btn-income">+ Доход</button>
+    <button class="btn btn-pink" id="btn-expense">🛒 Расход</button>
+    <button class="btn btn-amber" id="btn-distribute-all">💰 Распределить всё</button>
+  </div>
+</header>
+
+<nav class="subnav" id="subnav">
+  <button class="pill active" data-tab="overview">📊 Обзор</button>
+  <button class="pill" data-tab="forecast">📅 Прогноз 13 мес.</button>
+  <span class="spacer"></span>
+  <span class="sync-indicator" id="sync-status">● Синхронизация…</span>
+</nav>
+
+<main class="container">
+  <section id="tab-overview" class="tab-section active">
+    <div class="grid-2">
+      <div class="card">
+        <div class="stat-label">В ФОНДАХ (НАКОПЛЕНО)</div>
+        <div class="big-num green" id="ov-funds">0 ₽</div>
+        <div class="muted small">с учётом расходов и прошедших событий</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">НЕ РАСПРЕДЕЛЕНО</div>
+        <div class="big-num orange" id="ov-free">0 ₽</div>
+        <div class="muted small">свободные средства месяца</div>
+      </div>
+    </div>
+
+    <div class="income-banner">
+      <div>
+        <div class="banner-label" id="banner-title">ДОХОДЫ</div>
+        <div class="banner-sum" id="ov-income">0 ₽</div>
+        <div class="banner-sub">распределено <strong id="ov-distributed">0 ₽</strong> · свободно <strong id="ov-free-inline">0 ₽</strong> · план на месяц <strong id="ov-plan">0 ₽</strong></div>
+        <div class="progress dark-track"><div class="progress-fill" id="ov-income-bar" style="width:0%"></div></div>
+      </div>
+      <div class="banner-actions">
+        <button class="btn btn-amber" id="btn-distribute-banner">💰 Распределить <span id="btn-distribute-sum">0 ₽</span></button>
+        <button class="btn btn-white" id="btn-income-2">+ Новый доход</button>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="panel-head">
+        <h3>СКОЛЬКО ОТЛОЖИТЬ В ЭТОМ МЕСЯЦЕ (ПО ГРУППАМ)</h3>
+        <span class="muted small">одной суммой на группу</span>
+      </div>
+      <div class="groups-summary-grid" id="groups-summary-grid"></div>
+    </div>
+
+    <div class="card panel">
+      <div class="panel-head"><h3>ДОХОДЫ МЕСЯЦА</h3><span class="muted small">можно добавлять и удалять</span></div>
+      <div id="incomes-list"></div>
+    </div>
+
+    <div class="card panel">
+      <div class="panel-head"><h3>ЗАФИКСИРОВАННЫЕ РАСХОДЫ</h3><span class="muted small" id="expenses-sum-label"></span></div>
+      <div id="expenses-list" class="expenses-list"></div>
+    </div>
+
+    <div id="groups-detailed" class="groups-detailed"></div>
+  </section>
+
+  <section id="tab-forecast" class="tab-section">
+    <div class="section-head">
+      <h2>Прогноз на 13 месяцев</h2>
+      <p class="muted">План пересчитывается автоматически: остаток цели делится на число месяцев до события. После даты события цель обнуляется и начинается новый цикл.</p>
+    </div>
+    <div class="card panel" id="forecast-wrap"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-light" id="modal-cancel">Отмена</button>
+      <button class="btn btn-amber" id="modal-ok">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBrphc5OM2h70eDS3KkxRGk7Wmf_uo9OPU",
+  authDomain: "polly-myo19-budget-app.firebaseapp.com",
+  projectId: "polly-myo19-budget-app",
+  storageBucket: "polly-myo19-budget-app.firebasestorage.app",
+  messagingSenderId: "471721479021",
+  appId: "1:471721479021:web:2a8acd10050e3ad4a02864",
+  measurementId: "G-ZJREGR7Z04"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const FAMILY_ID = "polly-family-v2";
+const stateDocRef = doc(db, "families", FAMILY_ID);
+
+const GROUPS = [
+  { id: "monthly", title: "Ежемесячные", color: "#0ea5e9" },
+  { id: "subs", title: "Подписки", color: "#8b5cf6" },
+  { id: "edu", title: "Доп.образование", color: "#10b981" },
+  { id: "car", title: "Машина", color: "#f59e0b" },
+  { id: "holidays", title: "Праздники (ДР детям)", color: "#ec4899" },
+  { id: "gifts", title: "Подарки", color: "#ef4444" },
+  { id: "other", title: "Прочее / Страхование", color: "#6b7280" }
+];
+
+const DEFAULT_FUNDS = [
+  { id: "food", groupId: "monthly", name: "Еда и хозтовары", mode: "monthly", monthly: 25000 },
+  { id: "cat", groupId: "monthly", name: "Кошка", mode: "monthly", monthly: 3500 },
+  { id: "gas", groupId: "monthly", name: "АЗС · бензин", mode: "monthly", monthly: 3500 },
+  { id: "utilities", groupId: "monthly", name: "Коммунальные расходы", mode: "monthly", monthly: 6397 },
+  { id: "internet", groupId: "monthly", name: "Домашний интернет", mode: "monthly", monthly: 910 },
+  { id: "mobile", groupId: "monthly", name: "Сотовая связь", mode: "monthly", monthly: 1678, note: "Полина 680 · Алена 200 · МегаКино 399 · Таня 399" },
+  { id: "clothes", groupId: "monthly", name: "Одежда", mode: "monthly", monthly: 8500 },
+
+  { id: "vpn", groupId: "subs", name: "ВПН (07.07)", mode: "goal", repeat: "yearly", target: 1599, day: 7, month: 7 },
+  { id: "y360", groupId: "subs", name: "Яндекс 360 (02.02)", mode: "goal", repeat: "yearly", target: 4150, day: 2, month: 2 },
+  { id: "yplus", groupId: "subs", name: "Яндекс Плюс (28.09)", mode: "goal", repeat: "yearly", target: 4490, day: 28, month: 9 },
+  { id: "mail", groupId: "subs", name: "Mail.ru (01.12)", mode: "goal", repeat: "yearly", target: 3180, day: 1, month: 12 },
+  { id: "y360k", groupId: "subs", name: "Яндекс 360 косметологи (08.06)", mode: "goal", repeat: "yearly", target: 2990, day: 8, month: 6 },
+  { id: "rutube", groupId: "subs", name: "Рутуб (11.11)", mode: "goal", repeat: "yearly", target: 999, day: 11, month: 11 },
+
+  { id: "speech", groupId: "edu", name: "Логопед (8.12)", mode: "monthly", monthly: 6100 },
+  { id: "english", groupId: "edu", name: "Английский (14.12)", mode: "monthly", monthly: 9900 },
+  { id: "yoga", groupId: "edu", name: "Йога (4.12)", mode: "monthly", monthly: 3800 },
+
+  { id: "osago", groupId: "car", name: "ОСАГО (23.03)", mode: "goal", repeat: "yearly", target: 8200, day: 23, month: 3 },
+  { id: "to", groupId: "car", name: "ТО", mode: "monthly", monthly: 500 },
+  { id: "tires", groupId: "car", name: "Резина (сен 2028)", mode: "goal", repeat: "once", target: 32000, day: 1, month: 9, year: 2028 },
+  { id: "repair", groupId: "car", name: "Ремонт (аварийный)", mode: "monthly", monthly: 5000 },
+
+  { id: "kids_holidays", groupId: "holidays", name: "Праздники (ДР детям)", mode: "monthly", monthly: 4500 },
+
+  { id: "dr_olesya", groupId: "gifts", name: "ДР Олеся 14.09", mode: "goal", repeat: "yearly", target: 5000, day: 14, month: 9 },
+  { id: "dr_oksana", groupId: "gifts", name: "ДР Оксана 07.04", mode: "goal", repeat: "yearly", target: 5000, day: 7, month: 4 },
+  { id: "dr_maxim", groupId: "gifts", name: "ДР Максим 30.01", mode: "goal", repeat: "yearly", target: 5000, day: 30, month: 1 },
+  { id: "dr_tanya", groupId: "gifts", name: "ДР Таня 15.04", mode: "goal", repeat: "yearly", target: 5000, day: 15, month: 4 },
+  { id: "dr_alena", groupId: "gifts", name: "ДР Алена 01.03", mode: "goal", repeat: "yearly", target: 5000, day: 1, month: 3 },
+  { id: "dr_mama", groupId: "gifts", name: "ДР Мама 18.04", mode: "goal", repeat: "yearly", target: 5000, day: 18, month: 4 },
+  { id: "dr_sister", groupId: "gifts", name: "ДР Сестра Олеся 18.02", mode: "goal", repeat: "yearly", target: 5000, day: 18, month: 2 },
+  { id: "ng_friends", groupId: "gifts", name: "НГ Подруги", mode: "monthly", monthly: 250 },
+  { id: "ng_maxim", groupId: "gifts", name: "НГ Максим", mode: "monthly", monthly: 250 },
+  { id: "ng_kids", groupId: "gifts", name: "НГ Дети", mode: "monthly", monthly: 850 },
+  { id: "feb23", groupId: "gifts", name: "23 февраля", mode: "goal", repeat: "yearly", target: 5000, day: 23, month: 2 },
+  { id: "mar8", groupId: "gifts", name: "8 Марта", mode: "goal", repeat: "yearly", target: 9000, day: 8, month: 3 },
+  { id: "ng_colleagues", groupId: "gifts", name: "НГ коллеги", mode: "monthly", monthly: 300 },
+  { id: "dr_colleagues", groupId: "gifts", name: "ДР коллеги", mode: "monthly", monthly: 700 },
+  { id: "classmates", groupId: "gifts", name: "Подарки одноклассникам", mode: "monthly", monthly: 1000 },
+
+  { id: "insurance", groupId: "other", name: "Страхование", mode: "monthly", monthly: 952 },
+  { id: "class_needs", groupId: "other", name: "Нужды класса", mode: "monthly", monthly: 2222 },
+  { id: "meters", groupId: "other", name: "Поверка счетчиков", mode: "monthly", monthly: 100 }
+];
+
+const pad = n => String(n).padStart(2, "0");
+const fmt = n => Math.round(Number(n) || 0).toLocaleString("ru-RU") + " ₽";
+const num = n => Math.round(Number(n) || 0).toLocaleString("ru-RU");
+const MONTH_SHORT = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+const MONTH_FULL = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+
+function isoDate(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+function todayISO(){ return isoDate(new Date()); }
+function parseISO(s){ const p = String(s).split("-").map(Number); return new Date(p[0], p[1]-1, p[2] || 1); }
+function asOfDate(){ return parseISO(state.asOf || todayISO()); }
+function ymOf(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1); }
+function curYm(){ return ymOf(asOfDate()); }
+function monthLabel(ym){ const [y,m] = ym.split("-").map(Number); return MONTH_SHORT[m-1] + "." + String(y).slice(-2); }
+function monthLabelFull(ym){ const [y,m] = ym.split("-").map(Number); const s = MONTH_FULL[m-1]; return s.charAt(0).toUpperCase() + s.slice(1) + " " + y; }
+function formatRuDate(d){ return pad(d.getDate()) + "." + pad(d.getMonth()+1) + "." + d.getFullYear(); }
+
+function createDefaultState(){
+  return { version: 2, asOf: todayISO(), funds: JSON.parse(JSON.stringify(DEFAULT_FUNDS)), months: {} };
+}
+
+let state = createDefaultState();
+
+function defaultIncomesFor(ym){
+  const [y,m] = ym.split("-").map(Number);
+  const list = [
+    { id: "salary", title: "ЗП", amount: 73000 },
+    { id: "alimony", title: "Алименты", amount: 15000 }
+  ];
+  const n = y * 12 + m;
+  if (n >= 2026*12 + 12 && n <= 2027*12 + 2) {
+    list.push({ id: "social", title: "Соц.выплаты", amount: 18738 });
+  }
+  return list;
+}
+function ensureMonth(ym){
+  if (!state.months[ym]) state.months[ym] = { incomes: defaultIncomesFor(ym), allocations: {}, expenses: [] };
+  return state.months[ym];
+}
+function ensureState(){
+  if (!state || typeof state !== "object") state = createDefaultState();
+  if (!Array.isArray(state.funds) || !state.funds.length) state.funds = JSON.parse(JSON.stringify(DEFAULT_FUNDS));
+  if (!state.months) state.months = {};
+  if (!state.asOf) state.asOf = todayISO();
+  ensureMonth(curYm());
+}
+
+// ---- события ----
+function lastEventOnOrBefore(fund, date){
+  if (fund.mode !== "goal") return null;
+  if (fund.repeat === "yearly") {
+    let cand = new Date(date.getFullYear(), fund.month - 1, fund.day);
+    if (cand > date) cand.setFullYear(cand.getFullYear() - 1);
+    return cand;
+  }
+  if (!fund.year) return null;
+  const ev = new Date(fund.year, fund.month - 1, fund.day);
+  return ev <= date ? ev : null;
+}
+function nextEventAfter(fund, date){
+  if (fund.mode !== "goal") return null;
+  if (fund.repeat === "yearly") {
+    let cand = new Date(date.getFullYear(), fund.month - 1, fund.day);
+    if (cand <= date) cand.setFullYear(cand.getFullYear() + 1);
+    return cand;
+  }
+  if (!fund.year) return null;
+  const ev = new Date(fund.year, fund.month - 1, fund.day);
+  return ev > date ? ev : null;
+}
+function cutoffYmFor(fund, date){
+  const ev = lastEventOnOrBefore(fund, date);
+  return ev ? ymOf(ev) : null;
+}
+
+// ---- балансы ----
+function balanceBetween(fund, cutoffYm, opts){
+  let sum = 0;
+  for (const [k, ms] of Object.entries(state.months)) {
+    if (cutoffYm && k <= cutoffYm) continue;
+    if (opts.beforeYm && k >= opts.beforeYm) continue;
+    if (opts.toYm && k > opts.toYm) continue;
+    sum += Number((ms.allocations || {})[fund.id] || 0);
+    sum -= (ms.expenses || []).filter(e => e.fundId === fund.id).reduce((s,e) => s + Number(e.amount || 0), 0);
+  }
+  return sum;
+}
+function balanceBeforeCurrent(fund){
+  const cym = curYm();
+  return balanceBetween(fund, cutoffYmFor(fund, asOfDate()), { beforeYm: cym });
+}
+function currentBalance(fund){
+  const cym = curYm();
+  return balanceBetween(fund, cutoffYmFor(fund, asOfDate()), { toYm: cym });
+}
+
+// ---- план ----
+function planFor(fund, date, balanceBefore){
+  if (fund.mode === "monthly") return Math.max(0, Number(fund.monthly) || 0);
+  const ev = nextEventAfter(fund, date);
+  if (!ev) return 0;
+  const dY = date.getFullYear(), dM = date.getMonth() + 1;
+  const eY = ev.getFullYear(), eM = ev.getMonth() + 1;
+  let monthsLeft = (eY - dY) * 12 + (eM - dM);
+  if (monthsLeft < 1) monthsLeft = 1;
+  const remaining = Math.max(0, Number(fund.target || 0) - balanceBefore);
+  return Math.ceil(remaining / monthsLeft);
+}
+function currentPlan(fund){
+  return planFor(fund, asOfDate(), balanceBeforeCurrent(fund));
+}
+function eventInfo(fund){
+  if (fund.mode !== "goal") return "ежемесячно";
+  const d = asOfDate();
+  const ev = nextEventAfter(fund, d);
+  if (!ev) return "событие прошло";
+  const diff = (ev.getFullYear() - d.getFullYear()) * 12 + (ev.getMonth() + 1 - (d.getMonth() + 1));
+  const when = diff <= 0 ? "в этом месяце" : "через " + diff + " мес.";
+  return formatRuDate(ev) + " · " + when;
+}
+
+// ---- месячные суммы ----
+function totalIncome(ym){ return ensureMonth(ym).incomes.reduce((s,i) => s + Number(i.amount || 0), 0); }
+function totalAllocated(ym){ return Object.values(ensureMonth(ym).allocations || {}).reduce((s,v) => s + Number(v || 0), 0); }
+function totalExpenses(ym){ return (ensureMonth(ym).expenses || []).reduce((s,e) => s + Number(e.amount || 0), 0); }
+function freeNow(){ const ym = curYm(); return totalIncome(ym) - totalAllocated(ym); }
+function addAlloc(fundId, amount){
+  const ms = ensureMonth(curYm());
+  ms.allocations[fundId] = Number(ms.allocations[fundId] || 0) + Number(amount);
+}
+
+// ---- Firebase ----
+let isCloudReady = false;
+async function initSync(){
+  try { await signInAnonymously(auth); } catch(e){ console.warn("auth:", e); }
+  onAuthStateChanged(auth, () => {
+    onSnapshot(stateDocRef, snap => {
+      isCloudReady = true;
+      if (snap.exists() && snap.data() && snap.data().version === 2) {
+        state = snap.data();
+      } else {
+        state = createDefaultState();
+        saveCloud();
+      }
+      ensureState();
+      document.getElementById("sync-banner").classList.add("hidden");
+      renderAll();
+    }, err => {
+      console.error(err);
+      isCloudReady = false;
+      loadLocal();
+      const b = document.getElementById("sync-banner");
+      b.textContent = "⚠ Firestore недоступен (проверьте Rules в Firebase Console). Данные сохраняются локально в браузере.";
+      b.classList.remove("hidden");
+      renderAll();
+    });
+  });
+}
+function loadLocal(){
+  try {
+    const raw = localStorage.getItem("kopilka_v2_state");
+    if (raw) { state = JSON.parse(raw); ensureState(); return; }
+  } catch(e){}
+  state = createDefaultState();
+  ensureState();
+}
+async function saveCloud(){
+  try { localStorage.setItem("kopilka_v2_state", JSON.stringify(state)); } catch(e){}
+  if (!isCloudReady) return;
+  try { await setDoc(stateDocRef, state, { merge: true }); } catch(e){ console.warn("save:", e); }
+}
+function mutate(fn){
+  fn();
+  saveCloud();
+  renderAll();
+}
+
+// ---- рендер ----
+function renderAll(){
+  ensureMonth(curYm());
+  renderHeader();
+  renderOverview();
+  renderForecast();
+}
+function renderHeader(){
+  document.getElementById("header-subtitle").textContent = "семейные фонды · " + monthLabelFull(curYm());
+  document.getElementById("asof-month").value = String(state.asOf || "").slice(0,7);
+  const fundsTotal = state.funds.reduce((s,f) => s + currentBalance(f), 0);
+  document.getElementById("top-total-funds").textContent = fmt(Math.max(0, fundsTotal));
+  document.getElementById("top-free").textContent = fmt(freeNow());
+  document.getElementById("top-spent").textContent = fmt(totalExpenses(curYm()));
+}
+
+function renderOverview(){
+  const cym = curYm();
+  const ms = ensureMonth(cym);
+  const income = totalIncome(cym);
+  const allocated = totalAllocated(cym);
+  const free = income - allocated;
+  const planTotal = state.funds.reduce((s,f) => s + currentPlan(f), 0);
+  const fundsTotal = state.funds.reduce((s,f) => s + currentBalance(f), 0);
+
+  document.getElementById("ov-funds").textContent = fmt(Math.max(0, fundsTotal));
+  document.getElementById("ov-free").textContent = fmt(free);
+  document.getElementById("ov-income").textContent = fmt(income);
+  document.getElementById("ov-distributed").textContent = fmt(allocated);
+  document.getElementById("ov-free-inline").textContent = fmt(free);
+  document.getElementById("ov-plan").textContent = fmt(planTotal);
+  document.getElementById("btn-distribute-sum").textContent = fmt(Math.max(0, free));
+  document.getElementById("banner-title").textContent = "ДОХОДЫ · " + monthLabel(cym).toUpperCase();
+  const pct = income > 0 ? Math.min(100, Math.max(0, (allocated / income) * 100)) : 0;
+  document.getElementById("ov-income-bar").style.width = pct + "%";
+
+  renderGroupsSummary(cym, ms);
+  renderIncomes(cym, ms);
+  renderExpenses(cym, ms);
+  renderGroupsDetailed(cym, ms);
+}
+
+function renderGroupsSummary(cym, ms){
+  const grid = document.getElementById("groups-summary-grid");
+  grid.innerHTML = "";
+  GROUPS.forEach(g => {
+    const funds = state.funds.filter(f => f.groupId === g.id);
+    if (!funds.length) return;
+    let plan = 0, alloc = 0;
+    funds.forEach(f => {
+      plan += currentPlan(f);
+      alloc += Number((ms.allocations || {})[f.id] || 0);
+    });
+    const need = Math.max(0, plan - alloc);
+    const done = need === 0;
+    const percent = plan > 0 ? Math.min(100, Math.round((Math.min(alloc, plan) / plan) * 100)) : 100;
+
+    const el = document.createElement("div");
+    el.className = "group-mini";
+    el.innerHTML =
+      '<div class="group-mini-head">' +
+        '<span><span class="dot" style="background:' + g.color + '"></span>' + g.title + '</span>' +
+        '<span class="muted small">' + funds.length + ' ф.</span>' +
+      '</div>' +
+      '<div class="group-mini-row"><span>НУЖНО ОТЛОЖИТЬ</span><strong class="' + (done ? "green" : "orange") + '">' + fmt(need) + '</strong></div>' +
+      '<div class="progress"><div class="progress-fill" style="width:' + percent + '%; background:' + (done ? "#0f9d74" : g.color) + '"></div></div>' +
+      '<div class="group-mini-row"><span>внесено ' + fmt(Math.min(alloc, plan)) + ' из ' + fmt(plan) + '</span></div>' +
+      '<button class="btn ' + (done ? "btn-light" : "btn-amber") + '" style="width:100%; margin-top:8px" data-deposit-group="' + g.id + '">' +
+        (done ? "Отложено ✓" : "Отложить группу · " + fmt(need)) +
+      '</button>';
+    grid.appendChild(el);
+  });
+  grid.querySelectorAll("[data-deposit-group]").forEach(btn => {
+    btn.addEventListener("click", () => depositGroupById(btn.dataset.depositGroup));
+  });
+}
+
+function renderIncomes(cym, ms){
+  const list = document.getElementById("incomes-list");
+  list.innerHTML = "";
+  if (!ms.incomes.length) {
+    list.innerHTML = '<div class="muted small">Доходов пока нет. Нажмите «+ Доход».</div>';
+    return;
+  }
+  ms.incomes.forEach(inc => {
+    const row = document.createElement("div");
+    row.className = "expense-row";
+    row.innerHTML =
+      '<div><strong>' + inc.title + '</strong><span class="muted small"> · ' + fmt(inc.amount) + '</span></div>' +
+      '<button class="btn btn-light btn-sm" data-del-inc="' + inc.id + '">Удалить</button>';
+    row.querySelector("[data-del-inc]").addEventListener("click", () => {
+      mutate(() => {
+        const cur = ensureMonth(curYm());
+        cur.incomes = cur.incomes.filter(x => x.id !== inc.id);
+      });
+    });
+    list.appendChild(row);
+  });
+}
+
+function renderExpenses(cym, ms){
+  const list = document.getElementById("expenses-list");
+  const sumLabel = document.getElementById("expenses-sum-label");
+  const total = totalExpenses(cym);
+  sumLabel.textContent = "всего за месяц: " + fmt(total);
+  list.innerHTML = "";
+  if (!ms.expenses.length) {
+    list.innerHTML = '<div class="muted small">Расходов за этот месяц пока нет.</div>';
+    return;
+  }
+  const fundName = id => {
+    const f = state.funds.find(x => x.id === id);
+    return f ? f.name : id;
+  };
+  [...ms.expenses].reverse().forEach(e => {
+    const row = document.createElement("div");
+    row.className = "expense-row";
+    row.innerHTML =
+      '<div><strong>− ' + fmt(e.amount) + '</strong><span class="small muted"> · ' + fundName(e.fundId) + '</span>' +
+      (e.comment ? '<div class="small">' + e.comment + '</div>' : '') + '</div>' +
+      '<div style="display:flex; align-items:center; gap:8px;"><span class="muted small">' + (e.date || '') + '</span>' +
+      '<button class="btn btn-light btn-sm" data-del-exp="' + e.id + '">Отменить</button></div>';
+    row.querySelector("[data-del-exp]").addEventListener("click", () => {
+      mutate(() => {
+        const cur = ensureMonth(curYm());
+        cur.expenses = cur.expenses.filter(x => x.id !== e.id);
+      });
+    });
+    list.appendChild(row);
+  });
+}
+
+function renderGroupsDetailed(cym, ms){
+  const wrap = document.getElementById("groups-detailed");
+  wrap.innerHTML = "";
+  GROUPS.forEach(g => {
+    const funds = state.funds.filter(f => f.groupId === g.id);
+    if (!funds.length) return;
+    let groupPlan = 0, groupAlloc = 0;
+    funds.forEach(f => {
+      groupPlan += currentPlan(f);
+      groupAlloc += Number((ms.allocations || {})[f.id] || 0);
+    });
+
+    const sec = document.createElement("div");
+    sec.innerHTML =
+      '<div class="group-section-head">' +
+        '<div class="group-section-title">' +
+          '<span class="dot" style="background:' + g.color + '"></span>' +
+          '<span>' + g.title + '</span>' +
+          '<span class="muted small">план ' + fmt(groupPlan) + ' · внесено ' + fmt(groupAlloc) + '</span>' +
+        '</div>' +
+        '<button class="btn btn-amber btn-sm" data-deposit-group="' + g.id + '">Отложить группу</button>' +
+      '</div>' +
+      '<div class="funds-grid"></div>';
+
+    const grid = sec.querySelector(".funds-grid");
+    funds.forEach(f => {
+      const bal = currentBalance(f);
+      const plan = currentPlan(f);
+      const allocCur = Number((ms.allocations || {})[f.id] || 0);
+      const need = Math.max(0, plan - allocCur);
+      const isGoal = f.mode === "goal";
+      const target = isGoal ? Number(f.target || 0) : 0;
+      const completedOnce = isGoal && f.repeat === "once" && !nextEventAfter(f, asOfDate());
+
+      let badge;
+      if (completedOnce) badge = '<span class="badge ok">завершено</span>';
+      else if (isGoal && target > 0 && bal >= target) badge = '<span class="badge ok">цель ✓</span>';
+      else if (need === 0 && plan > 0) badge = '<span class="badge ok">взнос ✓</span>';
+      else if (need === 0) badge = '<span class="badge">—</span>';
+      else badge = '<span class="badge warn">нужно ' + fmt(need) + '</span>';
+
+      const pct = isGoal
+        ? (target > 0 ? Math.min(100, Math.max(0, (bal / target) * 100)) : 0)
+        : (plan > 0 ? Math.min(100, Math.max(0, (allocCur / plan) * 100)) : 0);
+
+      const sumHtml = isGoal
+        ? fmt(bal) + ' <span class="small muted">/ ' + fmt(target) + '</span>'
+        : fmt(bal);
+
+      const card = document.createElement("div");
+      card.className = "fund-card";
+      card.dataset.fund = f.id;
+      card.innerHTML =
+        '<div class="fund-top"><div class="fund-name">' + f.name + '</div>' + badge + '</div>' +
+        '<div class="fund-event muted">' + eventInfo(f) + '</div>' +
+        (f.note ? '<div class="small muted">' + f.note + '</div>' : '') +
+        '<div class="fund-sum">' + sumHtml + '</div>' +
+        '<div class="progress"><div class="progress-fill" style="width:' + pct + '%; background:' + g.color + '"></div></div>' +
+        '<div class="fund-plan">план на месяц: <strong>' + fmt(plan) + '</strong>' +
+          (allocCur > 0 ? ' · внесено ' + fmt(allocCur) : '') + '</div>' +
+        '<div class="fund-actions">' +
+          '<button class="btn ' + (need === 0 ? "btn-light" : "btn-amber") + ' btn-sm" data-deposit="' + f.id + '"' + (completedOnce ? " disabled" : "") + '>' +
+            (need === 0 ? "Отложено ✓" : "Отложить " + fmt(need)) +
+          '</button>' +
+          '<button class="btn btn-light btn-sm" data-edit="' + f.id + '">✎</button>' +
+        '</div>';
+
+      card.addEventListener("click", e => {
+        if (e.target.closest("button")) return;
+        openDepositModal(f);
+      });
+      card.querySelector("[data-deposit]").addEventListener("click", e => {
+        e.stopPropagation();
+        if (need <= 0) return;
+        const free = freeNow();
+        if (free >= need) {
+          mutate(() => addAlloc(f.id, need));
+        } else {
+          openDepositModal(f);
+        }
+      });
+      card.querySelector("[data-edit]").addEventListener("click", e => {
+        e.stopPropagation();
+        openEditFundModal(f);
+      });
+      grid.appendChild(card);
+    });
+
+    sec.querySelector("[data-deposit-group]").addEventListener("click", () => depositGroupById(g.id));
+    wrap.appendChild(sec);
+  });
+}
+
+// ---- распределение ----
+function depositGroupById(groupId){
+  const cym = curYm();
+  const ms = ensureMonth(cym);
+  const group = GROUPS.find(g => g.id === groupId);
+  if (!group) return;
+  const funds = state.funds.filter(f => f.groupId === groupId);
+  const needs = funds.map(f => ({
+    fund: f,
+    need: Math.max(0, currentPlan(f) - Number((ms.allocations || {})[f.id] || 0))
+  }));
+  const totalNeed = needs.reduce((s,x) => s + x.need, 0);
+  if (totalNeed <= 0) { alert("Группа уже полностью отложена на этот месяц."); return; }
+  const free = freeNow();
+  if (free <= 0) { alert("Свободных средств нет. Добавьте доход или уменьшите распределение."); return; }
+
+  if (free >= totalNeed) {
+    mutate(() => {
+      needs.forEach(x => { if (x.need > 0) addAlloc(x.fund.id, x.need); });
+    });
+    return;
+  }
+
+  openModal("Частичное распределение",
+    '<p class="small">Свободно <strong>' + fmt(free) + '</strong>, а на группу «' + group.title + '» нужно <strong>' + fmt(totalNeed) + '</strong>.</p>' +
+    '<label>Сколько отложить в группу (₽)</label>' +
+    '<input id="inp-partial" type="number" min="1" max="' + Math.floor(free) + '" value="' + Math.floor(free) + '">' +
+    '<p class="small muted">Сумма распределится по фондам группы по порядку.</p>',
+    () => {
+      let val = Number(document.getElementById("inp-partial").value) || 0;
+      val = Math.min(val, free);
+      if (val <= 0) return;
+      mutate(() => {
+        let left = val;
+        for (const x of needs) {
+          if (left <= 0) break;
+          const add = Math.min(x.need, left);
+          if (add > 0) { addAlloc(x.fund.id, add); left -= add; }
+        }
+      });
+    }
+  );
+}
+
+function distributeAll(){
+  const free = freeNow();
+  if (free <= 0) { alert("Свободных средств нет или они уже распределены."); return; }
+  mutate(() => {
+    let left = free;
+    for (const g of GROUPS) {
+      if (left <= 0) break;
+      const funds = state.funds.filter(f => f.groupId === g.id);
+      for (const f of funds) {
+        if (left <= 0) break;
+        const plan = currentPlan(f);
+        const ms = ensureMonth(curYm());
+        const alloc = Number((ms.allocations || {})[f.id] || 0);
+        const need = Math.max(0, plan - alloc);
+        const add = Math.min(need, left);
+        if (add > 0) { addAlloc(f.id, add); left -= add; }
+      }
+    }
+  });
+}
+
+// ---- модалки ----
+const modalEl = document.getElementById("modal");
+let modalHandler = null;
+function openModal(title, html, onOk){
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-body").innerHTML = html;
+  modalHandler = onOk;
+  modalEl.classList.remove("hidden");
+}
+function closeModal(){
+  modalEl.classList.add("hidden");
+  modalHandler = null;
+}
+document.getElementById("modal-cancel").addEventListener("click", closeModal);
+document.getElementById("modal-ok").addEventListener("click", () => {
+  const h = modalHandler;
+  closeModal();
+  if (h) h();
+});
+
+function openNewIncomeModal(){
+  openModal("Новый доход",
+    '<label>Название</label><input id="inp-inc-title" type="text" value="Премия">' +
+    '<label>Сумма (₽)</label><input id="inp-inc-amount" type="number" value="10000" min="1">',
+    () => {
+      const title = document.getElementById("inp-inc-title").value.trim() || "Доход";
+      const amount = Number(document.getElementById("inp-inc-amount").value) || 0;
+      if (amount <= 0) return;
+      mutate(() => {
+        ensureMonth(curYm()).incomes.push({ id: "inc_" + Date.now(), title, amount });
+      });
+    }
+  );
+}
+
+function openExpenseModal(){
+  let options = "";
+  GROUPS.forEach(g => {
+    const gf = state.funds.filter(f => f.groupId === g.id);
+    if (!gf.length) return;
+    options += '<optgroup label="' + g.title + '">';
+    gf.forEach(f => {
+      const bal = Math.round(currentBalance(f));
+      options += '<option value="' + f.id + '">' + f.name + ' (в фонде: ' + fmt(bal) + ')</option>';
+    });
+    options += '</optgroup>';
+  });
+  openModal("Зафиксировать расход",
+    '<label>Фонд / статья</label><select id="inp-exp-fund">' + options + '</select>' +
+    '<label>Сумма (₽)</label><input id="inp-exp-amount" type="number" value="1000" min="1">' +
+    '<label>Комментарий</label><input id="inp-exp-comment" type="text" placeholder="например, Пятёрочка">',
+    () => {
+      const fundId = document.getElementById("inp-exp-fund").value;
+      const amount = Number(document.getElementById("inp-exp-amount").value) || 0;
+      const comment = document.getElementById("inp-exp-comment").value.trim();
+      if (amount <= 0) return;
+      mutate(() => {
+        ensureMonth(curYm()).expenses.push({
+          id: "exp_" + Date.now(),
+          fundId, amount, comment,
+          date: formatRuDate(asOfDate())
+        });
+      });
+    }
+  );
+}
+
+function openDepositModal(fund){
+  const plan = currentPlan(fund);
+  const ms = ensureMonth(curYm());
+  const alloc = Number((ms.allocations || {})[fund.id] || 0);
+  const need = Math.max(0, plan - alloc);
+  const free = freeNow();
+  const bal = currentBalance(fund);
+  const isGoal = fund.mode === "goal";
+  const target = isGoal ? Number(fund.target || 0) : 0;
+  const suggest = Math.max(0, Math.min(free, need > 0 ? need : 0));
+
+  openModal("Фонд: " + fund.name,
+    '<p class="small muted">' + eventInfo(fund) + (isGoal ? ' · Цель: ' + fmt(target) : ' · Ежемесячный фонд') + ' · Накоплено: ' + fmt(bal) + '</p>' +
+    '<p class="small">План на этот месяц: <strong>' + fmt(plan) + '</strong> · Внесено в этом месяце: <strong>' + fmt(alloc) + '</strong> · Нужно ещё: <strong>' + fmt(need) + '</strong></p>' +
+    '<p class="small">Свободно в месяце: <strong>' + fmt(free) + '</strong></p>' +
+    '<label>Отложить в фонд (₽)</label><input id="inp-dep" type="number" min="0" value="' + suggest + '">',
+    () => {
+      const val = Number(document.getElementById("inp-dep").value) || 0;
+      if (val <= 0) return;
+      if (val > free) { alert("Недостаточно свободных средств: " + fmt(free)); return; }
+      mutate(() => addAlloc(fund.id, val));
+    }
+  );
+}
+
+function openEditFundModal(fund){
+  const isMonthly = fund.mode === "monthly";
+  const monthOpts = Array.from({length: 12}, (_,i) =>
+    '<option value="' + (i+1) + '"' + ((Number(fund.month) || 1) === i+1 ? " selected" : "") + '>' + (i+1) + '</option>'
+  ).join("");
+  openModal("Редактировать фонд",
+    '<label>Название</label><input id="ef-name" type="text" value="' + fund.name.replace(/"/g, "&quot;") + '">' +
+    '<label>Тип фонда</label><select id="ef-mode">' +
+      '<option value="monthly"' + (isMonthly ? " selected" : "") + '>Ежемесячный (фиксированная сумма)</option>' +
+      '<option value="goal"' + (!isMonthly ? " selected" : "") + '>Цель с датой события</option>' +
+    '</select>' +
+    '<div id="ef-monthly-wrap" class="' + (isMonthly ? "" : "hidden") + '">' +
+      '<label>Сумма в месяц (₽)</label><input id="ef-monthly" type="number" min="0" value="' + (fund.monthly || 0) + '">' +
+    '</div>' +
+    '<div id="ef-goal-wrap" class="' + (isMonthly ? "hidden" : "") + '">' +
+      '<label>Цель (₽)</label><input id="ef-target" type="number" min="0" value="' + (fund.target || 0) + '">' +
+      '<label>Повтор</label><select id="ef-repeat">' +
+        '<option value="yearly"' + (fund.repeat === "yearly" ? " selected" : "") + '>Ежегодно (ДР, подписки, праздники)</option>' +
+        '<option value="once"' + (fund.repeat === "once" ? " selected" : "") + '>Один раз (к конкретной дате)</option>' +
+      '</select>' +
+      '<label>День события</label><input id="ef-day" type="number" min="1" max="31" value="' + (fund.day || 1) + '">' +
+      '<label>Месяц события</label><select id="ef-month">' + monthOpts + '</select>' +
+      '<label>Год события (для «один раз»)</label><input id="ef-year" type="number" value="' + (fund.year || asOfDate().getFullYear()) + '">' +
+    '</div>',
+    () => {
+      const name = document.getElementById("ef-name").value.trim() || fund.name;
+      const mode = document.getElementById("ef-mode").value;
+      mutate(() => {
+        const f = state.funds.find(x => x.id === fund.id);
+        if (!f) return;
+        f.name = name;
+        f.mode = mode;
+        if (mode === "monthly") {
+          f.monthly = Math.max(0, Number(document.getElementById("ef-monthly").value) || 0);
+        } else {
+          f.target = Math.max(0, Number(document.getElementById("ef-target").value) || 0);
+          f.repeat = document.getElementById("ef-repeat").value;
+          f.day = Math.min(31, Math.max(1, Number(document.getElementById("ef-day").value) || 1));
+          f.month = Math.min(12, Math.max(1, Number(document.getElementById("ef-month").value) || 1));
+          f.year = Number(document.getElementById("ef-year").value) || asOfDate().getFullYear();
+        }
+      });
+    }
+  );
+  const modeSel = document.getElementById("ef-mode");
+  modeSel.addEventListener("change", () => {
+    const monthlyWrap = document.getElementById("ef-monthly-wrap");
+    const goalWrap = document.getElementById("ef-goal-wrap");
+    if (modeSel.value === "monthly") {
+      monthlyWrap.classList.remove("hidden");
+      goalWrap.classList.add("hidden");
+    } else {
+      monthlyWrap.classList.add("hidden");
+      goalWrap.classList.remove("hidden");
+    }
+  });
+}
+
+// ---- прогноз ----
+function nextMonthsKeys(count){
+  const start = asOfDate();
+  let y = start.getFullYear(), m = start.getMonth() + 1;
+  const keys = [];
+  for (let i = 0; i < count; i++) {
+    keys.push(y + "-" + pad(m));
+    m++;
+    if (m > 12) { m = 1; y++; }
+  }
+  return keys;
+}
+
+function forecastFundPlans(fund, count){
+  if (fund.mode === "monthly") {
+    return Array.from({length: count}, () => Math.max(0, Number(fund.monthly) || 0));
+  }
+  const start = asOfDate();
+  const day = start.getDate();
+  const plans = [];
+  let balance = balanceBeforeCurrent(fund);
+  let lastEv = lastEventOnOrBefore(fund, start);
+  let completed = false;
+  if (fund.repeat === "once") {
+    const ev = fund.year ? new Date(fund.year, fund.month - 1, fund.day) : null;
+    if (ev && ev <= start) completed = true;
+  }
+  let y = start.getFullYear(), m = start.getMonth() + 1;
+  for (let i = 0; i < count; i++) {
+    if (completed) {
+      plans.push(0);
+    } else {
+      const dim = new Date(y, m, 0).getDate();
+      const dateK = new Date(y, m - 1, Math.min(day, dim));
+      const evNow = lastEventOnOrBefore(fund, dateK);
+      if (evNow && (!lastEv || evNow > lastEv)) {
+        balance = 0;
+        lastEv = evNow;
+        if (fund.repeat === "once") completed = true;
+      }
+      const plan = completed ? 0 : planFor(fund, dateK, balance);
+      plans.push(plan);
+      balance += plan;
+    }
+    m++;
+    if (m > 12) { m = 1; y++; }
+  }
+  return plans;
+}
+
+function renderForecast(){
+  const wrap = document.getElementById("forecast-wrap");
+  const keys = nextMonthsKeys(13);
+  let html = '<div class="forecast-scroll"><table class="forecast"><thead><tr><th>Фонд / группа</th>' +
+    keys.map(k => '<th>' + monthLabel(k) + '</th>').join("") + '<th>Итого</th></tr></thead><tbody>';
+  const totals = Array(13).fill(0);
+
+  GROUPS.forEach(g => {
+    const funds = state.funds.filter(f => f.groupId === g.id);
+    if (!funds.length) return;
+    const groupSums = Array(13).fill(0);
+    const rows = [];
+    funds.forEach(f => {
+      const plans = forecastFundPlans(f, 13);
+      plans.forEach((v,i) => { groupSums[i] += v; });
+      const rowTotal = plans.reduce((s,v) => s + v, 0);
+      rows.push('<tr><td><span class="dot" style="background:' + g.color + '"></span>' + f.name + '</td>' +
+        plans.map(v => '<td class="' + (v ? "" : "zero") + '">' + (v ? num(v) : "—") + '</td>').join("") +
+        '<td><strong>' + num(rowTotal) + '</strong></td></tr>');
+    });
+    const gTotal = groupSums.reduce((s,v) => s + v, 0);
+    html += '<tr class="group-row"><td>' + g.title + '</td>' +
+      groupSums.map(v => '<td>' + num(v) + '</td>').join("") +
+      '<td>' + num(gTotal) + '</td></tr>' + rows.join("");
+    groupSums.forEach((v,i) => { totals[i] += v; });
+  });
+
+  const allTotal = totals.reduce((s,v) => s + v, 0);
+  html += '<tr class="total-row"><td>ИТОГО</td>' +
+    totals.map(v => '<td>' + num(v) + '</td>').join("") +
+    '<td>' + num(allTotal) + '</td></tr>';
+  html += '</tbody></table></div>';
+  wrap.innerHTML = html;
+}
+
+// ---- обработчики ----
+document.getElementById("btn-income").addEventListener("click", openNewIncomeModal);
+document.getElementById("btn-income-2").addEventListener("click", openNewIncomeModal);
+document.getElementById("btn-expense").addEventListener("click", openExpenseModal);
+document.getElementById("btn-distribute-all").addEventListener("click", distributeAll);
+document.getElementById("btn-distribute-banner").addEventListener("click", distributeAll);
+
+document.getElementById("btn-today").addEventListener("click", () => {
+  state.asOf = todayISO();
+  ensureMonth(curYm());
+  saveCloud();
+  renderAll();
+});
+document.getElementById("asof-month").addEventListener("change", e => {
+  const val = e.target.value;
+  if (!val) return;
+  const [y,m] = val.split("-").map(Number);
+  const old = asOfDate();
+  const day = Math.min(old.getDate(), new Date(y, m, 0).getDate());
+  state.asOf = val + "-" + pad(day);
+  ensureMonth(curYm());
+  saveCloud();
+  renderAll();
+});
+
+document.querySelectorAll("#subnav .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#subnav .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const tab = btn.dataset.tab;
+    document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+    document.getElementById("tab-" + tab).classList.add("active");
+  });
+});
+
+// ---- старт ----
+ensureState();
+renderAll();
+initSync();
+</script>
+</body>
+</html>
