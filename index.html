@@ -15,6 +15,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-ser
 .orange{color:#d97706}
 .red{color:var(--pink)}
 .sync-banner{background:#fff3cd;color:#664d03;padding:10px 20px;font-size:13px;border-bottom:1px solid #ffe69c}
+.sync-banner.err{background:#fde2e7;color:#9f1239;border-bottom-color:#fecdd3}
 .topbar{display:flex;align-items:center;gap:20px;padding:14px 28px;background:#fbfaf7;border-bottom:1px solid var(--border);flex-wrap:wrap;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:42px;height:42px;border-radius:12px;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:22px}
@@ -40,7 +41,9 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-ser
 .pill{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:13px}
 .pill.active{background:var(--dark);color:#fff;border-color:var(--dark)}
 .spacer{flex:1}
-.sync-indicator{font-size:12px;color:var(--green)}
+.sync-indicator{font-size:12px;color:var(--green);font-weight:600}
+.sync-indicator.warn{color:#b45309}
+.sync-indicator.err{color:var(--pink)}
 .container{max-width:1320px;margin:0 auto;padding:22px 28px}
 .tab-section{display:none}
 .tab-section.active{display:block}
@@ -130,7 +133,7 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
   <button class="pill active" data-tab="overview">📊 Обзор</button>
   <button class="pill" data-tab="forecast">📅 Прогноз 13 мес.</button>
   <span class="spacer"></span>
-  <span class="sync-indicator" id="sync-status">● Синхронизация…</span>
+  <span class="sync-indicator warn" id="sync-status">● Локальный режим</span>
 </nav>
 
 <main class="container">
@@ -203,11 +206,7 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-const firebaseConfig = {
+const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBrphc5OM2h70eDS3KkxRGk7Wmf_uo9OPU",
   authDomain: "polly-myo19-budget-app.firebaseapp.com",
   projectId: "polly-myo19-budget-app",
@@ -216,12 +215,7 @@ const firebaseConfig = {
   appId: "1:471721479021:web:2a8acd10050e3ad4a02864",
   measurementId: "G-ZJREGR7Z04"
 };
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
 const FAMILY_ID = "polly-family-v2";
-const stateDocRef = doc(db, "families", FAMILY_ID);
 
 const GROUPS = [
   { id: "monthly", title: "Ежемесячные", color: "#0ea5e9" },
@@ -289,65 +283,95 @@ const MONTH_FULL = ["январь","февраль","март","апрель","�
 
 function isoDate(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
 function todayISO(){ return isoDate(new Date()); }
-function parseISO(s){ const p = String(s).split("-").map(Number); return new Date(p[0], p[1]-1, p[2] || 1); }
-function asOfDate(){ return parseISO(state.asOf || todayISO()); }
+function isValidISODate(s){ return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+function parseISO(s){
+  if (!isValidISODate(s)) return new Date();
+  const p = s.split("-").map(Number);
+  const d = new Date(p[0], p[1]-1, p[2] || 1);
+  return isNaN(d.getTime()) ? new Date() : d;
+}
+function asOfDate(){ return parseISO(state && state.asOf ? state.asOf : todayISO()); }
 function ymOf(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1); }
 function curYm(){ return ymOf(asOfDate()); }
-function monthLabel(ym){ const [y,m] = ym.split("-").map(Number); return MONTH_SHORT[m-1] + "." + String(y).slice(-2); }
-function monthLabelFull(ym){ const [y,m] = ym.split("-").map(Number); const s = MONTH_FULL[m-1]; return s.charAt(0).toUpperCase() + s.slice(1) + " " + y; }
+function monthLabel(ym){
+  const [y,m] = String(ym || "").split("-").map(Number);
+  if (!y || !m || m < 1 || m > 12) return String(ym || "");
+  return MONTH_SHORT[m-1] + "." + String(y).slice(-2);
+}
+function monthLabelFull(ym){
+  const [y,m] = String(ym || "").split("-").map(Number);
+  const s = MONTH_FULL[m-1];
+  if (!s) return String(ym || "");
+  return s.charAt(0).toUpperCase() + s.slice(1) + " " + y;
+}
 function formatRuDate(d){ return pad(d.getDate()) + "." + pad(d.getMonth()+1) + "." + d.getFullYear(); }
 
 function createDefaultState(){
-  return { version: 2, asOf: todayISO(), funds: JSON.parse(JSON.stringify(DEFAULT_FUNDS)), months: {} };
+  return {
+    version: 2,
+    asOf: todayISO(),
+    funds: JSON.parse(JSON.stringify(DEFAULT_FUNDS)),
+    months: {}
+  };
 }
 
 let state = createDefaultState();
+let cloud = { ready: false, db: null, doc: null, setDoc: null };
 
 function defaultIncomesFor(ym){
-  const [y,m] = ym.split("-").map(Number);
+  const [y,m] = String(ym || "").split("-").map(Number);
   const list = [
     { id: "salary", title: "ЗП", amount: 73000 },
     { id: "alimony", title: "Алименты", amount: 15000 }
   ];
-  const n = y * 12 + m;
+  const n = (y || 2026) * 12 + (m || 12);
   if (n >= 2026*12 + 12 && n <= 2027*12 + 2) {
     list.push({ id: "social", title: "Соц.выплаты", amount: 18738 });
   }
   return list;
 }
 function ensureMonth(ym){
-  if (!state.months[ym]) state.months[ym] = { incomes: defaultIncomesFor(ym), allocations: {}, expenses: [] };
-  return state.months[ym];
+  if (!state.months || typeof state.months !== "object") state.months = {};
+  if (!state.months[ym]) {
+    state.months[ym] = { incomes: defaultIncomesFor(ym), allocations: {}, expenses: [] };
+  }
+  const ms = state.months[ym];
+  if (!Array.isArray(ms.incomes)) ms.incomes = defaultIncomesFor(ym);
+  if (!ms.allocations || typeof ms.allocations !== "object") ms.allocations = {};
+  if (!Array.isArray(ms.expenses)) ms.expenses = [];
+  return ms;
 }
-function ensureState(){
-  if (!state || typeof state !== "object") state = createDefaultState();
-  if (!Array.isArray(state.funds) || !state.funds.length) state.funds = JSON.parse(JSON.stringify(DEFAULT_FUNDS));
-  if (!state.months) state.months = {};
-  if (!state.asOf) state.asOf = todayISO();
-  ensureMonth(curYm());
+function ensureState(raw){
+  if (!raw || typeof raw !== "object") raw = createDefaultState();
+  if (!Array.isArray(raw.funds) || raw.funds.length < 10) {
+    raw.funds = JSON.parse(JSON.stringify(DEFAULT_FUNDS));
+  }
+  if (!raw.months || typeof raw.months !== "object") raw.months = {};
+  if (!isValidISODate(raw.asOf)) raw.asOf = todayISO();
+  raw.version = 2;
+  return raw;
 }
 
-// ---- события ----
 function lastEventOnOrBefore(fund, date){
   if (fund.mode !== "goal") return null;
   if (fund.repeat === "yearly") {
-    let cand = new Date(date.getFullYear(), fund.month - 1, fund.day);
+    let cand = new Date(date.getFullYear(), (fund.month || 1) - 1, fund.day || 1);
     if (cand > date) cand.setFullYear(cand.getFullYear() - 1);
     return cand;
   }
   if (!fund.year) return null;
-  const ev = new Date(fund.year, fund.month - 1, fund.day);
+  const ev = new Date(fund.year, (fund.month || 1) - 1, fund.day || 1);
   return ev <= date ? ev : null;
 }
 function nextEventAfter(fund, date){
   if (fund.mode !== "goal") return null;
   if (fund.repeat === "yearly") {
-    let cand = new Date(date.getFullYear(), fund.month - 1, fund.day);
+    let cand = new Date(date.getFullYear(), (fund.month || 1) - 1, fund.day || 1);
     if (cand <= date) cand.setFullYear(cand.getFullYear() + 1);
     return cand;
   }
   if (!fund.year) return null;
-  const ev = new Date(fund.year, fund.month - 1, fund.day);
+  const ev = new Date(fund.year, (fund.month || 1) - 1, fund.day || 1);
   return ev > date ? ev : null;
 }
 function cutoffYmFor(fund, date){
@@ -355,7 +379,6 @@ function cutoffYmFor(fund, date){
   return ev ? ymOf(ev) : null;
 }
 
-// ---- балансы ----
 function balanceBetween(fund, cutoffYm, opts){
   let sum = 0;
   for (const [k, ms] of Object.entries(state.months)) {
@@ -368,15 +391,12 @@ function balanceBetween(fund, cutoffYm, opts){
   return sum;
 }
 function balanceBeforeCurrent(fund){
-  const cym = curYm();
-  return balanceBetween(fund, cutoffYmFor(fund, asOfDate()), { beforeYm: cym });
+  return balanceBetween(fund, cutoffYmFor(fund, asOfDate()), { beforeYm: curYm() });
 }
 function currentBalance(fund){
-  const cym = curYm();
-  return balanceBetween(fund, cutoffYmFor(fund, asOfDate()), { toYm: cym });
+  return balanceBetween(fund, cutoffYmFor(fund, asOfDate()), { toYm: curYm() });
 }
 
-// ---- план ----
 function planFor(fund, date, balanceBefore){
   if (fund.mode === "monthly") return Math.max(0, Number(fund.monthly) || 0);
   const ev = nextEventAfter(fund, date);
@@ -401,7 +421,6 @@ function eventInfo(fund){
   return formatRuDate(ev) + " · " + when;
 }
 
-// ---- месячные суммы ----
 function totalIncome(ym){ return ensureMonth(ym).incomes.reduce((s,i) => s + Number(i.amount || 0), 0); }
 function totalAllocated(ym){ return Object.values(ensureMonth(ym).allocations || {}).reduce((s,v) => s + Number(v || 0), 0); }
 function totalExpenses(ym){ return (ensureMonth(ym).expenses || []).reduce((s,e) => s + Number(e.amount || 0), 0); }
@@ -411,66 +430,136 @@ function addAlloc(fundId, amount){
   ms.allocations[fundId] = Number(ms.allocations[fundId] || 0) + Number(amount);
 }
 
-// ---- Firebase ----
-let isCloudReady = false;
-async function initSync(){
-  try { await signInAnonymously(auth); } catch(e){ console.warn("auth:", e); }
-  onAuthStateChanged(auth, () => {
-    onSnapshot(stateDocRef, snap => {
-      isCloudReady = true;
-      if (snap.exists() && snap.data() && snap.data().version === 2) {
-        state = snap.data();
-      } else {
-        state = createDefaultState();
-        saveCloud();
-      }
-      ensureState();
-      document.getElementById("sync-banner").classList.add("hidden");
-      renderAll();
-    }, err => {
-      console.error(err);
-      isCloudReady = false;
-      loadLocal();
-      const b = document.getElementById("sync-banner");
-      b.textContent = "⚠ Firestore недоступен (проверьте Rules в Firebase Console). Данные сохраняются локально в браузере.";
-      b.classList.remove("hidden");
-      renderAll();
-    });
-  });
+function setSyncStatus(text, cls){
+  const el = document.getElementById("sync-status");
+  if (!el) return;
+  el.textContent = text;
+  el.className = "sync-indicator " + (cls || "");
 }
+function showBanner(text, isError){
+  const b = document.getElementById("sync-banner");
+  if (!b) return;
+  b.textContent = text;
+  b.classList.toggle("err", !!isError);
+  b.classList.remove("hidden");
+}
+function hideBanner(){
+  const b = document.getElementById("sync-banner");
+  if (b) b.classList.add("hidden");
+}
+
 function loadLocal(){
   try {
     const raw = localStorage.getItem("kopilka_v2_state");
-    if (raw) { state = JSON.parse(raw); ensureState(); return; }
-  } catch(e){}
-  state = createDefaultState();
-  ensureState();
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = ensureState(parsed);
+      return;
+    }
+  } catch (e) {}
+  state = ensureState(createDefaultState());
 }
+
 async function saveCloud(){
-  try { localStorage.setItem("kopilka_v2_state", JSON.stringify(state)); } catch(e){}
-  if (!isCloudReady) return;
-  try { await setDoc(stateDocRef, state, { merge: true }); } catch(e){ console.warn("save:", e); }
+  try {
+    localStorage.setItem("kopilka_v2_state", JSON.stringify(state));
+  } catch (e) {}
+  if (!cloud.ready || !cloud.db || !cloud.doc || !cloud.setDoc) return;
+  try {
+    await cloud.setDoc(cloud.doc, state, { merge: true });
+    setSyncStatus("● Сохранено в Firebase", "");
+  } catch (e) {
+    console.warn("Firestore save error:", e);
+    setSyncStatus("● Ошибка записи (локально)", "warn");
+  }
 }
+
 function mutate(fn){
   fn();
+  ensureState(state);
   saveCloud();
   renderAll();
 }
 
-// ---- рендер ----
+async function initFirebase(){
+  setSyncStatus("● Подключение к Firebase…", "warn");
+  try {
+    const appMod = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js");
+    const fsMod  = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js");
+    const authMod = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js");
+
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    const db = fsMod.getFirestore(app);
+    const auth = authMod.getAuth(app);
+
+    cloud.db = db;
+    cloud.setDoc = fsMod.setDoc;
+    cloud.doc = fsMod.doc(db, "families", FAMILY_ID);
+
+    try {
+      await authMod.signInAnonymously(auth);
+    } catch (e) {
+      console.warn("Anonymous auth:", e);
+    }
+
+    authMod.onAuthStateChanged(auth, () => {
+      fsMod.onSnapshot(
+        cloud.doc,
+        snap => {
+          cloud.ready = true;
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data && data.version === 2 && Array.isArray(data.funds) && data.funds.length >= 10) {
+              state = ensureState(data);
+              setSyncStatus("● Синхронизировано с Firebase", "");
+              hideBanner();
+            } else {
+              state = ensureState(createDefaultState());
+              saveCloud();
+              setSyncStatus("● Синхронизировано с Firebase", "");
+              hideBanner();
+            }
+          } else {
+            state = ensureState(createDefaultState());
+            saveCloud();
+            setSyncStatus("● Синхронизировано с Firebase", "");
+            hideBanner();
+          }
+          ensureMonth(curYm());
+          renderAll();
+        },
+        err => {
+          console.error("Firestore snapshot error:", err);
+          cloud.ready = false;
+          setSyncStatus("● Локальный режим (нет доступа к Firestore)", "err");
+          showBanner("⚠ Firestore вернул ошибку доступа. Проверьте Rules в Firebase Console: разрешите read/write для /families/{familyId}. Пока приложение работает локально.", true);
+          ensureMonth(curYm());
+          renderAll();
+        }
+      );
+    });
+  } catch (e) {
+    console.error("Firebase init failed:", e);
+    setSyncStatus("● Локальный режим (Firebase SDK не загружен)", "err");
+    showBanner("⚠ Не удалось загрузить Firebase SDK: " + (e && e.message ? e.message : e) + ". Приложение работает локально и сохраняет данные в браузере.", true);
+  }
+}
+
 function renderAll(){
   ensureMonth(curYm());
   renderHeader();
   renderOverview();
   renderForecast();
 }
+
 function renderHeader(){
-  document.getElementById("header-subtitle").textContent = "семейные фонды · " + monthLabelFull(curYm());
-  document.getElementById("asof-month").value = String(state.asOf || "").slice(0,7);
+  const ym = curYm();
+  document.getElementById("header-subtitle").textContent = "семейные фонды · " + monthLabelFull(ym);
+  document.getElementById("asof-month").value = ym;
   const fundsTotal = state.funds.reduce((s,f) => s + currentBalance(f), 0);
   document.getElementById("top-total-funds").textContent = fmt(Math.max(0, fundsTotal));
   document.getElementById("top-free").textContent = fmt(freeNow());
-  document.getElementById("top-spent").textContent = fmt(totalExpenses(curYm()));
+  document.getElementById("top-spent").textContent = fmt(totalExpenses(ym));
 }
 
 function renderOverview(){
@@ -682,7 +771,6 @@ function renderGroupsDetailed(cym, ms){
   });
 }
 
-// ---- распределение ----
 function depositGroupById(groupId){
   const cym = curYm();
   const ms = ensureMonth(cym);
@@ -747,7 +835,6 @@ function distributeAll(){
   });
 }
 
-// ---- модалки ----
 const modalEl = document.getElementById("modal");
 let modalHandler = null;
 function openModal(title, html, onOk){
@@ -897,7 +984,6 @@ function openEditFundModal(fund){
   });
 }
 
-// ---- прогноз ----
 function nextMonthsKeys(count){
   const start = asOfDate();
   let y = start.getFullYear(), m = start.getMonth() + 1;
@@ -921,7 +1007,7 @@ function forecastFundPlans(fund, count){
   let lastEv = lastEventOnOrBefore(fund, start);
   let completed = false;
   if (fund.repeat === "once") {
-    const ev = fund.year ? new Date(fund.year, fund.month - 1, fund.day) : null;
+    const ev = fund.year ? new Date(fund.year, (fund.month || 1) - 1, fund.day || 1) : null;
     if (ev && ev <= start) completed = true;
   }
   let y = start.getFullYear(), m = start.getMonth() + 1;
@@ -982,7 +1068,6 @@ function renderForecast(){
   wrap.innerHTML = html;
 }
 
-// ---- обработчики ----
 document.getElementById("btn-income").addEventListener("click", openNewIncomeModal);
 document.getElementById("btn-income-2").addEventListener("click", openNewIncomeModal);
 document.getElementById("btn-expense").addEventListener("click", openExpenseModal);
@@ -997,7 +1082,7 @@ document.getElementById("btn-today").addEventListener("click", () => {
 });
 document.getElementById("asof-month").addEventListener("change", e => {
   const val = e.target.value;
-  if (!val) return;
+  if (!val || !/^\d{4}-\d{2}$/.test(val)) return;
   const [y,m] = val.split("-").map(Number);
   const old = asOfDate();
   const day = Math.min(old.getDate(), new Date(y, m, 0).getDate());
@@ -1017,10 +1102,11 @@ document.querySelectorAll("#subnav .pill").forEach(btn => {
   });
 });
 
-// ---- старт ----
-ensureState();
+// Старт: сначала рисуем локально, потом подключаем Firebase
+loadLocal();
+ensureMonth(curYm());
 renderAll();
-initSync();
+initFirebase();
 </script>
 </body>
 </html>
