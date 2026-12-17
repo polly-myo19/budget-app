@@ -6,7 +6,91 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Копилка — фонды и цели</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Мои финансы">
+<meta name="application-name" content="Мои финансы">
+<meta name="theme-color" content="#0f8a67">
+<title>Мои финансы</title>
+<link rel="icon" id="favicon-link" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2311997a'/%3E%3Cstop offset='1' stop-color='%230a6c56'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='68' fill='rgba(255,255,255,0.12)'/%3E%3Cg fill='%23fbbf24'%3E%3Crect x='48' y='118' width='20' height='34' rx='5'/%3E%3Crect x='80' y='104' width='20' height='48' rx='5'/%3E%3Crect x='112' y='88' width='20' height='64' rx='5'/%3E%3C/g%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M70 30h24c22 0 32 12 32 25 0 14-10 24-32 24h-10v23H70V30zm14 12v25h9c10 0 17-4 17-12 0-8-7-13-17-13h-9z'/%3E%3Crect x='56' y='74' width='58' height='11' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="apple-touch-icon" sizes="180x180" href="">
+<link rel="manifest" id="manifest-link" href="">
+<script>
+(function(){
+  function drawIcon(size){
+    var c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    var ctx = c.getContext('2d');
+    var s = size / 180;
+    ctx.scale(s, s);
+    var g = ctx.createLinearGradient(0, 0, 180, 180);
+    g.addColorStop(0, '#11997a');
+    g.addColorStop(1, '#0a6c56');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 180, 180);
+    ctx.beginPath();
+    ctx.arc(90, 90, 68, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#fbbf24';
+    var bars = [
+      {x: 48, y: 118, w: 20, h: 34},
+      {x: 80, y: 104, w: 20, h: 48},
+      {x: 112, y: 88, w: 20, h: 64}
+    ];
+    bars.forEach(function(b){
+      var r = 5;
+      ctx.beginPath();
+      ctx.moveTo(b.x + r, b.y);
+      ctx.lineTo(b.x + b.w - r, b.y);
+      ctx.quadraticCurveTo(b.x + b.w, b.y, b.x + b.w, b.y + r);
+      ctx.lineTo(b.x + b.w, b.y + b.h - r);
+      ctx.quadraticCurveTo(b.x + b.w, b.y + b.h, b.x + b.w - r, b.y + b.h);
+      ctx.lineTo(b.x + r, b.y + b.h);
+      ctx.quadraticCurveTo(b.x, b.y + b.h, b.x, b.y + b.h - r);
+      ctx.lineTo(b.x, b.y + r);
+      ctx.quadraticCurveTo(b.x, b.y, b.x + r, b.y);
+      ctx.closePath();
+      ctx.fill();
+    });
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(70, 30);
+    ctx.lineTo(94, 30);
+    ctx.bezierCurveTo(116, 30, 126, 42, 126, 55);
+    ctx.bezierCurveTo(126, 69, 116, 79, 94, 79);
+    ctx.lineTo(84, 79);
+    ctx.lineTo(84, 102);
+    ctx.lineTo(70, 102);
+    ctx.closePath();
+    ctx.moveTo(84, 42);
+    ctx.lineTo(84, 67);
+    ctx.lineTo(93, 67);
+    ctx.bezierCurveTo(104, 67, 112, 63, 112, 55);
+    ctx.bezierCurveTo(112, 47, 104, 42, 93, 42);
+    ctx.closePath();
+    ctx.fill('evenodd');
+    ctx.fillRect(56, 74, 58, 11);
+    return c.toDataURL('image/png');
+  }
+  try {
+    var png = drawIcon(180);
+    var apple = document.getElementById('apple-touch-icon');
+    if (apple) apple.href = png;
+    var manifest = {
+      name: 'Мои финансы',
+      short_name: 'Мои финансы',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#f6f4ef',
+      theme_color: '#0f8a67',
+      icons: [{ src: png, sizes: '180x180', type: 'image/png' }]
+    };
+    var mLink = document.getElementById('manifest-link');
+    if (mLink) mLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+  } catch(e){}
+})();
+</script>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--border:#e7e3da;--text:#1c1b18;--muted:#7a756c;--amber:#f59e0b;--amber-soft:#fde6b8;--green:#0f9d74;--green-soft:#d9f2e6;--pink:#e11d48;--dark:#1c1b18}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -22,10 +106,16 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-ser
 .loader{padding:28px;text-align:center;font-size:14px;color:var(--muted)}
 .topbar{display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fbfaf7;border-bottom:1px solid var(--border);flex-wrap:wrap;position:sticky;top:0;z-index:30}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.logo{width:38px;height:38px;border-radius:11px;overflow:hidden;flex-shrink:0;display:grid;place-items:center;box-shadow:0 2px 6px rgba(15,138,103,.25)}
+.logo svg{width:100%;height:100%;display:block}
 .brand h1{margin:0;font-size:17px}
 .subtitle{font-size:11.5px;color:var(--muted)}
 .top-stats{display:flex;gap:20px;margin-left:auto}
+.top-stats > div{padding:4px 6px;border-radius:10px;transition:.15s}
+.stat-clickable{cursor:pointer}
+.stat-clickable:hover{background:rgba(0,0,0,.04)}
+.stat-clickable .big-num,
+.stat-clickable strong{text-decoration:underline dotted rgba(15,157,116,.5);text-underline-offset:3px}
 .stat-label{font-size:10.5px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
 .top-stats strong{font-size:15px;display:block}
 .top-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -83,7 +173,7 @@ details.collapsible[open] summary .chev{transform:rotate(90deg)}
 .funds-section{margin-top:4px}
 .group-box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px}
 .group-box-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.group-section-title{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;cursor:pointer}
+.group-section-title{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;cursor:pointer;flex-wrap:wrap}
 .group-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .search-box{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:13px;margin-bottom:10px;font-family:inherit}
 .funds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
@@ -94,6 +184,7 @@ details.collapsible[open] summary .chev{transform:rotate(90deg)}
 .badge{font-size:10.5px;padding:2px 6px;border-radius:999px;background:#eceae4;color:#555;white-space:nowrap}
 .badge.ok{background:var(--green-soft);color:#065f46}
 .badge.warn{background:var(--amber-soft);color:#92400e}
+.badge.red{background:#fde2e7;color:#b91c1c}
 .fund-event{font-size:11px}
 .fund-sum{font-size:17px;font-weight:800;margin:2px 0 0}
 .fund-plan{font-size:11px;color:var(--muted);margin-top:1px}
@@ -102,6 +193,61 @@ details.collapsible[open] summary .chev{transform:rotate(90deg)}
 .expenses-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
 .expense-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#faf9f6;border:1px solid var(--border);border-radius:11px;gap:8px;font-size:12.5px;flex-wrap:wrap}
 .expense-actions{display:flex;gap:5px;align-items:center}
+
+/* Список фондов в модалке накоплений */
+.breakdown-total{
+  background:#faf9f6;border:1px solid var(--border);border-radius:12px;
+  padding:12px 14px;margin-bottom:14px;
+}
+.breakdown-total .big{font-size:22px;font-weight:800;margin-top:2px}
+.breakdown-missed-total{
+  margin:4px 0 6px;font-size:13px;font-weight:600;
+}
+.breakdown-group{margin-bottom:14px}
+.breakdown-group-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-weight:700;font-size:13px;padding:6px 2px;border-bottom:1px solid var(--border);margin-bottom:6px;
+}
+.breakdown-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:10px;cursor:pointer;transition:.12s;
+  font-size:13px;
+}
+.breakdown-row:hover{background:#f3f0e8}
+.breakdown-row.zero{opacity:.6}
+.breakdown-row .b-name{font-weight:600}
+.breakdown-row .b-sub{font-size:11px;color:var(--muted)}
+.breakdown-row .b-right{text-align:right;white-space:nowrap}
+.breakdown-row .b-sum{font-weight:800;color:var(--green)}
+.breakdown-row .b-sum.red{color:var(--pink)}
+.breakdown-row .b-sum.muted{color:var(--muted)}
+.breakdown-row .b-missed{font-size:11.5px;font-weight:700;color:var(--pink);margin-top:2px}
+.breakdown-row .b-missed span{font-weight:400;color:var(--muted)}
+
+/* Отчёт PDF */
+.report-wrap{background:#fff;color:#1c1b18;padding:8px 4px;font-size:13px}
+.report-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0f9d74;padding-bottom:10px;margin-bottom:14px;flex-wrap:wrap}
+.report-brand{display:flex;align-items:center;gap:10px}
+.report-brand .r-logo{width:36px;height:36px;border-radius:9px;overflow:hidden;flex-shrink:0}
+.report-brand .r-logo svg{width:100%;height:100%;display:block}
+.report-title{font-size:18px;font-weight:800;line-height:1.2}
+.report-sub{font-size:12px;color:#666}
+.report-meta{font-size:11.5px;color:#666;text-align:right}
+.report-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.report-card{border:1px solid #e2ded4;border-radius:10px;padding:9px 11px;background:#faf9f6}
+.report-card .rc-label{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.03em}
+.report-card .rc-val{font-size:16px;font-weight:800;margin-top:2px}
+.report-card .rc-sub{font-size:11px;color:#666;margin-top:2px}
+.report-section-title{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0f766e;margin:14px 0 6px}
+table.report-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}
+table.report-table th,table.report-table td{border-bottom:1px solid #e7e3da;padding:6px 6px;text-align:left}
+table.report-table th{background:#f6f4ef;font-size:11px;color:#555;font-weight:700}
+table.report-table td.num,table.report-table th.num{text-align:right;white-space:nowrap}
+table.report-table tr.grp-row td{font-weight:700;background:#faf9f6}
+table.report-table tr.total-row td{font-weight:800;border-top:2px solid #d5d0c5;background:#fff8eb}
+.report-foot{margin-top:14px;padding-top:8px;border-top:1px solid #e7e3da;font-size:11px;color:#777;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.report-actions-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+
 .forecast-scroll{overflow:auto;max-height:70vh}
 table.forecast{border-collapse:collapse;width:100%;font-size:12px}
 table.forecast th,table.forecast td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:right;white-space:nowrap}
@@ -111,7 +257,8 @@ table.forecast td.zero{color:#c0bbb0}
 table.forecast tr.group-row td{font-weight:700;background:#faf9f6}
 table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:100;padding:12px}
-.modal-box{background:#fff;border-radius:18px;padding:18px 20px;width:100%;max-width:460px;max-height:92vh;overflow-y:auto;position:relative}
+.modal-box{background:#fff;border-radius:18px;padding:18px 20px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;position:relative}
+.modal-box.wide{max-width:760px}
 .modal-box h3{margin:0 0 8px}
 .modal-close{position:absolute;top:12px;right:14px;border:none;background:transparent;font-size:20px;cursor:pointer;color:var(--muted);padding:4px}
 .modal-box label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-top:8px}
@@ -121,11 +268,19 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
 .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);padding:8px 10px;z-index:60;gap:6px;box-shadow:0 -2px 10px rgba(0,0,0,.05)}
 .mobile-bar .btn{flex:1;padding:10px 6px;font-size:12px;text-align:center}
 
+#print-report{display:none}
+@media print{
+  body{background:#fff !important;padding:0 !important}
+  body > *:not(#print-report){display:none !important}
+  #print-report{display:block !important;width:100%;padding:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:12mm}
+}
+
 @media(max-width:720px){
   body{padding-bottom:92px}
   .topbar{padding:10px 12px;gap:8px}
   .brand h1{font-size:15px}
-  .logo{width:34px;height:34px;font-size:18px}
+  .logo{width:34px;height:34px}
   .top-stats{width:100%;order:3;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:7px 12px}
   .top-stats strong{font-size:14px}
   .top-actions{width:100%;order:4;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
@@ -147,6 +302,7 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
   .fund-actions .btn{font-size:10.5px;padding:5px 2px;min-height:30px}
   .group-box{padding:10px;border-radius:13px}
   .group-box-head{gap:6px}
+  .report-cards{grid-template-columns:1fr}
   .mobile-bar{display:flex}
 }
 </style>
@@ -156,14 +312,35 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
 
 <header class="topbar">
   <div class="brand">
-    <div class="logo">🐷</div>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#11997a"/>
+            <stop offset="1" stop-color="#0a6c56"/>
+          </linearGradient>
+        </defs>
+        <rect width="180" height="180" rx="40" fill="url(#lg1)"/>
+        <circle cx="90" cy="90" r="68" fill="rgba(255,255,255,0.12)"/>
+        <g fill="#fbbf24">
+          <rect x="48" y="118" width="20" height="34" rx="5"/>
+          <rect x="80" y="104" width="20" height="48" rx="5"/>
+          <rect x="112" y="88" width="20" height="64" rx="5"/>
+        </g>
+        <path fill="#fff" fill-rule="evenodd" d="M70 30h24c22 0 32 12 32 25 0 14-10 24-32 24h-10v23H70V30zm14 12v25h9c10 0 17-4 17-12 0-8-7-13-17-13h-9z"/>
+        <rect x="56" y="74" width="58" height="11" rx="4" fill="#fff"/>
+      </svg>
+    </div>
     <div>
-      <h1>Копилка</h1>
+      <h1>Мои финансы</h1>
       <div class="subtitle" id="header-subtitle">загрузка…</div>
     </div>
   </div>
   <div class="top-stats">
-    <div><span class="stat-label">В ФОНДАХ</span><strong id="top-total-funds" class="green">—</strong></div>
+    <div class="stat-clickable" id="top-funds-stat" title="Показать накопления и недоборы по фондам">
+      <span class="stat-label">В ФОНДАХ</span>
+      <strong id="top-total-funds" class="green">—</strong>
+    </div>
     <div><span class="stat-label">СВОБОДНО</span><strong id="top-free" class="orange">—</strong></div>
     <div><span class="stat-label">ПОТРАЧЕНО</span><strong id="top-spent" class="red">—</strong></div>
   </div>
@@ -185,6 +362,7 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
   <button class="pill active" data-tab="overview">📊 Обзор</button>
   <button class="pill" data-tab="forecast">📅 Прогноз 13 мес.</button>
   <span class="spacer"></span>
+  <button class="btn btn-light btn-sm" id="btn-pdf-report">📄 Отчёт PDF</button>
   <span class="sync-indicator warn" id="sync-status">● Загрузка…</span>
 </nav>
 
@@ -194,10 +372,10 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
   <div id="app-content" class="hidden">
     <section id="tab-overview" class="tab-section active">
       <div class="grid-2">
-        <div class="card">
-          <div class="stat-label">В ФОНДАХ (НАКОПЛЕНО)</div>
+        <div class="card stat-clickable" id="ov-funds-card" title="Показать накопления и недоборы по фондам">
+          <div class="stat-label">В ФОНДАХ (НАКОПЛЕНО) · нажмите для списка</div>
           <div class="big-num green" id="ov-funds">0 ₽</div>
-          <div class="muted small">с учётом расходов и прошедших событий</div>
+          <div class="muted small">накоплено (+) и не отложено (−) по фондам</div>
         </div>
         <div class="card">
           <div class="stat-label">НЕ РАСПРЕДЕЛЕНО</div>
@@ -245,7 +423,7 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
     <section id="tab-forecast" class="tab-section">
       <div class="section-head">
         <h2>Прогноз на 13 месяцев</h2>
-        <p class="muted">План пересчитывается автоматически: остаток цели делится на число месяцев до события. После даты события цель обнуляется и начинается новый цикл.</p>
+        <p class="muted">План пересчитывается автоматически: остаток цели делится на число месяцев до события. Если месяц пропущен, в следующем месяце план увеличивается.</p>
       </div>
       <div class="card panel" id="forecast-wrap"></div>
     </section>
@@ -260,7 +438,7 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
 </div>
 
 <div id="modal" class="modal hidden">
-  <div class="modal-box">
+  <div class="modal-box" id="modal-box">
     <button class="modal-close" id="modal-close-x" aria-label="Закрыть">×</button>
     <h3 id="modal-title"></h3>
     <div id="modal-body"></div>
@@ -270,6 +448,8 @@ table.forecast tr.total-row td{font-weight:800;border-top:2px solid var(--border
     </div>
   </div>
 </div>
+
+<div id="print-report"></div>
 
 <script type="module">
 const STATE_VERSION = 3;
@@ -345,10 +525,30 @@ const DEFAULT_FUNDS = [
 
 const pad = n => String(n).padStart(2, "0");
 const fmt = n => Math.round(Number(n) || 0).toLocaleString("ru-RU") + " ₽";
+const fmtSigned = (n, plusIfPositive = true) => {
+  const val = Number(n) || 0;
+  const abs = Math.abs(Math.round(val)).toLocaleString("ru-RU") + " ₽";
+  if (val < -0.5) return "− " + abs;
+  if (val > 0.5 && plusIfPositive) return "+ " + abs;
+  return Math.round(val).toLocaleString("ru-RU") + " ₽";
+};
 const num = n => Math.round(Number(n) || 0).toLocaleString("ru-RU");
 const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const MONTH_SHORT = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
 const MONTH_FULL = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+
+const EMBLEM_SVG_SMALL = `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11997a"/><stop offset="1" stop-color="#0a6c56"/></linearGradient></defs>
+  <rect width="180" height="180" rx="40" fill="url(#lgR)"/>
+  <circle cx="90" cy="90" r="68" fill="rgba(255,255,255,0.12)"/>
+  <g fill="#fbbf24">
+    <rect x="48" y="118" width="20" height="34" rx="5"/>
+    <rect x="80" y="104" width="20" height="48" rx="5"/>
+    <rect x="112" y="88" width="20" height="64" rx="5"/>
+  </g>
+  <path fill="#fff" fill-rule="evenodd" d="M70 30h24c22 0 32 12 32 25 0 14-10 24-32 24h-10v23H70V30zm14 12v25h9c10 0 17-4 17-12 0-8-7-13-17-13h-9z"/>
+  <rect x="56" y="74" width="58" height="11" rx="4" fill="#fff"/>
+</svg>`;
 
 function isoDate(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
 function todayISO(){ return isoDate(new Date()); }
@@ -394,6 +594,24 @@ const ui = {
   search: ""
 };
 
+// Убираем ранее автоподставленные доходы (ЗП 73000, Алименты 15000, Соц.выплаты 18738)
+function stripOldDefaultIncomes(st){
+  if (!st || !st.months || typeof st.months !== "object") return false;
+  let changed = false;
+  for (const ms of Object.values(st.months)) {
+    if (!ms || !Array.isArray(ms.incomes)) continue;
+    const before = ms.incomes.length;
+    ms.incomes = ms.incomes.filter(i => {
+      const isSalary = i && i.id === "salary" && Number(i.amount) === 73000 && i.title === "ЗП";
+      const isAlimony = i && i.id === "alimony" && Number(i.amount) === 15000 && i.title === "Алименты";
+      const isSocial = i && i.id === "social" && Number(i.amount) === 18738 && i.title === "Соц.выплаты";
+      return !(isSalary || isAlimony || isSocial);
+    });
+    if (ms.incomes.length !== before) changed = true;
+  }
+  return changed;
+}
+
 function getGroups(){
   if (!Array.isArray(state.groups) || !state.groups.length) {
     state.groups = JSON.parse(JSON.stringify(DEFAULT_GROUPS));
@@ -401,13 +619,17 @@ function getGroups(){
   return state.groups;
 }
 
+function defaultIncomesFor(){
+  return []; // Никаких предзаполненных доходов
+}
+
 function ensureMonth(ym){
   if (!state.months || typeof state.months !== "object") state.months = {};
   if (!state.months[ym]) {
-    state.months[ym] = { incomes: defaultIncomesFor(ym), allocations: {}, expenses: [] };
+    state.months[ym] = { incomes: [], allocations: {}, expenses: [] };
   }
   const ms = state.months[ym];
-  if (!Array.isArray(ms.incomes)) ms.incomes = defaultIncomesFor(ym);
+  if (!Array.isArray(ms.incomes)) ms.incomes = [];
   if (!ms.allocations || typeof ms.allocations !== "object") ms.allocations = {};
   if (!Array.isArray(ms.expenses)) ms.expenses = [];
   return ms;
@@ -424,20 +646,8 @@ function ensureState(raw){
   }
   if (!raw.months || typeof raw.months !== "object") raw.months = {};
   if (!isValidISODate(raw.asOf)) raw.asOf = todayISO();
+  stripOldDefaultIncomes(raw);
   return raw;
-}
-
-function defaultIncomesFor(ym){
-  const [y,m] = String(ym || "").split("-").map(Number);
-  const list = [
-    { id: "salary", title: "ЗП", amount: 73000 },
-    { id: "alimony", title: "Алименты", amount: 15000 }
-  ];
-  const n = (y || 2026) * 12 + (m || 12);
-  if (n >= 2026*12 + 12 && n <= 2027*12 + 2) {
-    list.push({ id: "social", title: "Соц.выплаты", amount: 18738 });
-  }
-  return list;
 }
 
 function lastEventOnOrBefore(fund, date){
@@ -485,14 +695,19 @@ function currentBalance(fund){
   return balanceBetween(fund, cutoffYmFor(fund, asOfDate()), { toYm: curYm() });
 }
 
-function planFor(fund, date, balanceBefore){
-  if (fund.mode === "monthly") return Math.max(0, Number(fund.monthly) || 0);
+function monthsLeftFor(fund, date){
   const ev = nextEventAfter(fund, date);
   if (!ev) return 0;
   const dY = date.getFullYear(), dM = date.getMonth() + 1;
   const eY = ev.getFullYear(), eM = ev.getMonth() + 1;
-  let monthsLeft = (eY - dY) * 12 + (eM - dM);
-  if (monthsLeft < 1) monthsLeft = 1;
+  return Math.max(1, (eY - dY) * 12 + (eM - dM));
+}
+
+function planFor(fund, date, balanceBefore){
+  if (fund.mode === "monthly") return Math.max(0, Number(fund.monthly) || 0);
+  const ev = nextEventAfter(fund, date);
+  if (!ev) return 0;
+  const monthsLeft = monthsLeftFor(fund, date);
   const remaining = Math.max(0, Number(fund.target || 0) - balanceBefore);
   return Math.ceil(remaining / monthsLeft);
 }
@@ -504,7 +719,7 @@ function eventInfo(fund){
   const d = asOfDate();
   const ev = nextEventAfter(fund, d);
   if (!ev) return "событие прошло";
-  const diff = (ev.getFullYear() - d.getFullYear()) * 12 + (ev.getMonth() + 1 - (d.getMonth() + 1));
+  const diff = monthsLeftFor(fund, d);
   const when = diff <= 0 ? "в этом месяце" : "через " + diff + " мес.";
   return formatRuDate(ev) + " · " + when;
 }
@@ -550,6 +765,8 @@ function loadLocal(){
       const parsed = JSON.parse(raw);
       if (parsed && parsed.version === STATE_VERSION) {
         state = ensureState(parsed);
+        const changed = stripOldDefaultIncomes(state);
+        if (changed) saveCloud();
         return true;
       }
     }
@@ -604,6 +821,8 @@ async function initFirebase(){
             const data = snap.data();
             if (data && data.version === STATE_VERSION) {
               state = ensureState(data);
+              const changed = stripOldDefaultIncomes(state);
+              if (changed) saveCloud();
             } else {
               state = createDefaultState();
               saveCloud();
@@ -655,7 +874,7 @@ function renderHeader(){
   document.getElementById("header-subtitle").textContent = "семейные фонды · " + monthLabelFull(ym);
   document.getElementById("asof-month").value = ym;
   const fundsTotal = state.funds.reduce((s,f) => s + currentBalance(f), 0);
-  document.getElementById("top-total-funds").textContent = fmt(Math.max(0, fundsTotal));
+  document.getElementById("top-total-funds").textContent = fmtSigned(fundsTotal, false);
   document.getElementById("top-free").textContent = fmt(freeNow());
   document.getElementById("top-spent").textContent = fmt(totalExpenses(ym));
 }
@@ -669,7 +888,7 @@ function renderOverview(){
   const planTotal = state.funds.reduce((s,f) => s + currentPlan(f), 0);
   const fundsTotal = state.funds.reduce((s,f) => s + currentBalance(f), 0);
 
-  document.getElementById("ov-funds").textContent = fmt(Math.max(0, fundsTotal));
+  document.getElementById("ov-funds").textContent = fmtSigned(fundsTotal, false);
   document.getElementById("ov-free").textContent = fmt(free);
   document.getElementById("ov-income").textContent = fmt(income);
   document.getElementById("ov-distributed").textContent = fmt(allocated);
@@ -700,7 +919,7 @@ function renderGroupPills(cym, ms){
     const need = Math.max(0, plan - alloc);
     html += `<button class="gpill ${ui.activeGroupFilter === g.id ? 'active' : ''}" data-gfilter="${g.id}">` +
       `<span class="dot" style="background:${g.color}"></span>${esc(g.title)}` +
-      (need > 0 ? ` <span class="muted small">${num(need)}</span>` : ' ✓') +
+      (need > 0.5 ? ` <span class="red small">−${num(need)}</span>` : ' <span class="green">✓</span>') +
       `</button>`;
   });
   bar.innerHTML = html;
@@ -718,7 +937,6 @@ function renderFundsSection(cym, ms){
   wrap.innerHTML = "";
   const groups = getGroups();
 
-  // Режим одной группы
   if (ui.activeGroupFilter !== "all") {
     const g = groups.find(x => x.id === ui.activeGroupFilter);
     if (!g) { ui.activeGroupFilter = "all"; renderAll(); return; }
@@ -729,7 +947,6 @@ function renderFundsSection(cym, ms){
     return;
   }
 
-  // Режим "Все группы" — сворачиваемые блоки
   groups.forEach(g => {
     const funds = state.funds.filter(f => f.groupId === g.id);
     if (!funds.length) return;
@@ -737,10 +954,11 @@ function renderFundsSection(cym, ms){
     const box = document.createElement("div");
     box.className = "group-box";
     if (!isOpen) {
-      let plan = 0, alloc = 0;
+      let plan = 0, alloc = 0, balSum = 0;
       funds.forEach(f => {
         plan += currentPlan(f);
         alloc += Number((ms.allocations || {})[f.id] || 0);
+        balSum += currentBalance(f);
       });
       const need = Math.max(0, plan - alloc);
       box.innerHTML =
@@ -748,7 +966,8 @@ function renderFundsSection(cym, ms){
           `<div class="group-section-title" data-toggle-group="${g.id}">` +
             `<span class="dot" style="background:${g.color}"></span>` +
             `<span>${esc(g.title)}</span>` +
-            `<span class="muted small">${funds.length} ф. · план ${fmt(plan)} · внесено ${fmt(alloc)}</span>` +
+            `<span class="muted small">${funds.length} ф. · в фондах ${fmtSigned(balSum, true)}` +
+              (need > 0.5 ? ` · <span class="red">не отложено − ${fmt(need)}</span>` : '') + `</span>` +
             `<span class="muted small">▸</span>` +
           `</div>` +
           `<div class="group-tools">` +
@@ -775,10 +994,11 @@ function renderFundsSection(cym, ms){
 
 function renderGroupContent(box, g, cym, ms, singleMode){
   const allFunds = state.funds.filter(f => f.groupId === g.id);
-  let plan = 0, alloc = 0;
+  let plan = 0, alloc = 0, balSum = 0;
   allFunds.forEach(f => {
     plan += currentPlan(f);
     alloc += Number((ms.allocations || {})[f.id] || 0);
+    balSum += currentBalance(f);
   });
   const need = Math.max(0, plan - alloc);
 
@@ -787,11 +1007,12 @@ function renderGroupContent(box, g, cym, ms, singleMode){
       `<div class="group-section-title" ${singleMode ? '' : `data-toggle-group="${g.id}"`}>` +
         `<span class="dot" style="background:${g.color}"></span>` +
         `<span>${esc(g.title)}</span>` +
-        `<span class="muted small">план ${fmt(plan)} · внесено ${fmt(alloc)}</span>` +
+        `<span class="muted small">в фондах ${fmtSigned(balSum, true)}` +
+          (need > 0.5 ? ` · <span class="red">не отложено − ${fmt(need)}</span>` : '') + `</span>` +
         (singleMode ? '' : `<span class="muted small">▾</span>`) +
       `</div>` +
       `<div class="group-tools">` +
-        `<button class="btn btn-amber btn-sm" data-deposit-group="${g.id}">${need > 0 ? 'Отложить ' + fmt(need) : 'Отложено ✓'}</button>` +
+        `<button class="btn btn-amber btn-sm" data-deposit-group="${g.id}">${need > 0.5 ? 'Отложить ' + fmt(need) : 'Отложено ✓'}</button>` +
         `<button class="btn btn-light btn-sm" data-add-fund-group="${g.id}">+ Фонд</button>` +
         `<button class="btn btn-light btn-sm" data-edit-group="${g.id}">✎</button>` +
         (singleMode ? `<button class="btn btn-light btn-sm" data-gfilter="all">← Все</button>` : '') +
@@ -853,17 +1074,27 @@ function renderFundCards(grid, g, cym, ms, allFunds){
     let badge;
     if (completedOnce) badge = '<span class="badge ok">завершено</span>';
     else if (isGoal && target > 0 && bal >= target) badge = '<span class="badge ok">цель ✓</span>';
-    else if (need === 0 && plan > 0) badge = '<span class="badge ok">взнос ✓</span>';
-    else if (need === 0) badge = '<span class="badge">—</span>';
-    else badge = '<span class="badge warn">+' + fmt(need) + '</span>';
+    else if (need <= 0.5 && plan > 0) badge = '<span class="badge ok">взнос ✓</span>';
+    else if (need <= 0.5) badge = '<span class="badge">—</span>';
+    else badge = '<span class="badge red">− ' + fmt(need) + '</span>';
 
     const pct = isGoal
       ? (target > 0 ? Math.min(100, Math.max(0, (bal / target) * 100)) : 0)
       : (plan > 0 ? Math.min(100, Math.max(0, (allocCur / plan) * 100)) : 0);
 
+    const balCls = bal < -0.5 ? "red" : "";
     const sumHtml = isGoal
-      ? fmt(bal) + ' <span class="small muted">/ ' + fmt(target) + '</span>'
-      : fmt(bal);
+      ? `<span class="${balCls}">${fmtSigned(bal, false)}</span> <span class="small muted">/ ${fmt(target)}</span>`
+      : `<span class="${balCls}">${fmtSigned(bal, false)}</span>`;
+
+    let extraPlanInfo = '';
+    if (isGoal) {
+      const remaining = Math.max(0, target - balanceBeforeCurrent(f));
+      const ml = monthsLeftFor(f, asOfDate());
+      if (remaining > 0 && ml > 0) {
+        extraPlanInfo = ` · осталось ${fmt(remaining)} / ${ml} мес.`;
+      }
+    }
 
     const card = document.createElement("div");
     card.className = "fund-card";
@@ -874,11 +1105,12 @@ function renderFundCards(grid, g, cym, ms, allFunds){
       (f.note ? `<div class="small muted">${esc(f.note)}</div>` : '') +
       `<div class="fund-sum">${sumHtml}</div>` +
       `<div class="progress"><div class="progress-fill" style="width:${pct}%; background:${g.color}"></div></div>` +
-      `<div class="fund-plan">план: <strong>${fmt(plan)}</strong>` +
-        (allocCur > 0 ? ` · внесено ${fmt(allocCur)}` : '') + `</div>` +
+      `<div class="fund-plan">план: <strong>${fmt(plan)}</strong>${extraPlanInfo}` +
+        (allocCur > 0 ? ` · внесено ${fmt(allocCur)}` : '') +
+        (need > 0.5 ? ` · <span class="red">не отложено − ${fmt(need)}</span>` : '') + `</div>` +
       `<div class="fund-actions">` +
         `<button class="btn ${need === 0 ? "btn-light" : "btn-amber"} btn-sm" data-deposit="${f.id}" ${completedOnce ? "disabled" : ""}>` +
-          (need === 0 ? "Взнос ✓" : "+ " + num(need)) +
+          (need === 0 ? "Взнос ✓" : "Отложить " + num(need)) +
         `</button>` +
         `<button class="btn btn-light btn-sm" data-edit="${f.id}" title="Редактировать">✎</button>` +
       `</div>`;
@@ -909,7 +1141,7 @@ function renderIncomes(cym, ms){
   const list = document.getElementById("incomes-list");
   const sumLabel = document.getElementById("incomes-sum-label");
   const total = totalIncome(cym);
-  sumLabel.textContent = `${ms.incomes.length} шт. · ${fmt(total)}`;
+  sumLabel.textContent = ms.incomes.length ? `${ms.incomes.length} шт. · ${fmt(total)}` : "пока нет";
   list.innerHTML = "";
   if (!ms.incomes.length) {
     list.innerHTML = '<div class="muted small">Доходов пока нет. Нажмите «+ Доход».</div>';
@@ -940,7 +1172,7 @@ function renderExpenses(cym, ms){
   const list = document.getElementById("expenses-list");
   const sumLabel = document.getElementById("expenses-sum-label");
   const total = totalExpenses(cym);
-  sumLabel.textContent = `${ms.expenses.length} шт. · ${fmt(total)}`;
+  sumLabel.textContent = ms.expenses.length ? `${ms.expenses.length} шт. · ${fmt(total)}` : "пока нет";
   list.innerHTML = "";
   if (!ms.expenses.length) {
     list.innerHTML = '<div class="muted small">Расходов за этот месяц пока нет.</div>';
@@ -1039,32 +1271,364 @@ function distributeAll(){
 
 // ---------- МОДАЛКИ ----------
 const modalEl = document.getElementById("modal");
+const modalBox = document.getElementById("modal-box");
+const modalOkBtn = document.getElementById("modal-ok");
+const modalCancelBtn = document.getElementById("modal-cancel");
 let modalHandler = null;
 
-function openModal(title, html, onOk){
+function openModal(title, html, onOk, opts = {}){
   document.getElementById("modal-title").textContent = title;
   document.getElementById("modal-body").innerHTML = html;
   modalHandler = onOk;
+  modalBox.classList.toggle("wide", !!opts.wide);
+  if (opts.readOnly) {
+    modalOkBtn.classList.add("hidden");
+    modalCancelBtn.textContent = opts.cancelText || "Закрыть";
+  } else {
+    modalOkBtn.classList.remove("hidden");
+    modalOkBtn.textContent = opts.okText || "Сохранить";
+    modalCancelBtn.textContent = opts.cancelText || "Отмена";
+  }
   modalEl.classList.remove("hidden");
 }
 function closeModal(){
   modalEl.classList.add("hidden");
   modalHandler = null;
 }
-document.getElementById("modal-cancel").addEventListener("click", closeModal);
+modalCancelBtn.addEventListener("click", closeModal);
 document.getElementById("modal-close-x").addEventListener("click", closeModal);
 modalEl.addEventListener("click", e => { if (e.target === modalEl) closeModal(); });
-document.getElementById("modal-ok").addEventListener("click", () => {
+modalOkBtn.addEventListener("click", () => {
   if (!modalHandler) return closeModal();
   const res = modalHandler();
   if (res !== false) closeModal();
 });
 
+// ---------- СПИСОК НАКОПЛЕНИЙ И НЕДОБОРОВ ПО ФОНДАМ ----------
+function openFundsBreakdownModal(){
+  const groups = getGroups();
+  const ms = ensureMonth(curYm());
+  let grandTotal = 0;
+  let totalMissed = 0;
+
+  const groupBlocks = groups.map(g => {
+    const funds = state.funds.filter(f => f.groupId === g.id);
+    if (!funds.length) return "";
+
+    const rowsData = funds.map(f => {
+      const bal = currentBalance(f);
+      const plan = currentPlan(f);
+      const allocCur = Number((ms.allocations || {})[f.id] || 0);
+      const missed = Math.max(0, plan - allocCur);
+      const isGoal = f.mode === "goal";
+      const target = isGoal ? Number(f.target || 0) : 0;
+      const remaining = isGoal ? Math.max(0, target - balanceBeforeCurrent(f)) : 0;
+      const ml = isGoal ? monthsLeftFor(f, asOfDate()) : 0;
+      return { fund: f, bal, plan, allocCur, missed, remaining, ml };
+    }).sort((a, b) => (b.missed > 0.5 ? 1 : 0) - (a.missed > 0.5 ? 1 : 0) || b.bal - a.bal || a.fund.name.localeCompare(b.fund.name, "ru"));
+
+    const groupSum = rowsData.reduce((s, r) => s + r.bal, 0);
+    const groupMissed = rowsData.reduce((s, r) => s + r.missed, 0);
+    grandTotal += groupSum;
+    totalMissed += groupMissed;
+
+    const rowsHtml = rowsData.map(r => {
+      const zeroCls = Math.abs(r.bal) < 0.5 && r.missed < 0.5 ? " zero" : "";
+      const isGoal = r.fund.mode === "goal";
+      const sub = isGoal
+        ? `цель ${fmt(r.fund.target || 0)} · осталось ${fmt(r.remaining)} на ${r.ml} мес. · план ${fmt(r.plan)}`
+        : `ежемесячный · план ${fmt(r.plan)}`;
+      const balCls = r.bal < -0.5 ? "red" : (r.bal > 0.5 ? "green" : "muted");
+      const missedHtml = r.missed > 0.5
+        ? `<div class="b-missed">− ${fmt(r.missed)} <span>не отложено</span></div>`
+        : "";
+      return `<div class="breakdown-row${zeroCls}" data-b-fund="${r.fund.id}">` +
+        `<div>` +
+          `<div class="b-name">${esc(r.fund.name)}</div>` +
+          `<div class="b-sub">${esc(sub)} · внесено ${fmt(r.allocCur)}</div>` +
+        `</div>` +
+        `<div class="b-right">` +
+          `<div class="b-sum ${balCls}">${fmtSigned(r.bal, true)}</div>` +
+          missedHtml +
+        `</div>` +
+      `</div>`;
+    }).join("");
+
+    const gMissedHtml = groupMissed > 0.5 ? ` <span class="red">· − ${fmt(groupMissed)}</span>` : "";
+    return `<div class="breakdown-group">` +
+      `<div class="breakdown-group-head">` +
+        `<span><span class="dot" style="background:${g.color}"></span>${esc(g.title)}</span>` +
+        `<span>${fmtSigned(groupSum, true)}${gMissedHtml}</span>` +
+      `</div>` +
+      rowsHtml +
+    `</div>`;
+  }).join("");
+
+  const bodyHtml =
+    `<div class="breakdown-total">` +
+      `<div class="stat-label">ВСЕГО В ФОНДАХ НА ${monthLabelFull(curYm()).toUpperCase()}</div>` +
+      `<div class="big ${grandTotal < -0.5 ? 'red' : 'green'}">${fmtSigned(grandTotal, true)}</div>` +
+      `<div class="breakdown-missed-total ${totalMissed > 0.5 ? "" : "hidden"}">` +
+        `Не отложено в этом месяце: <strong class="red">− ${fmt(totalMissed)}</strong>` +
+      `</div>` +
+      `<div class="small muted">Если в прошлом месяце фонд не пополнялся, план на этот месяц пересчитан: остаток цели делится на оставшиеся месяцы до события.</div>` +
+    `</div>` +
+    (groupBlocks || `<div class="muted small">Фондов пока нет.</div>`);
+
+  openModal("Накопления и недоборы по фондам", bodyHtml, null, { readOnly: true });
+
+  document.querySelectorAll("#modal-body [data-b-fund]").forEach(row => {
+    row.addEventListener("click", () => {
+      const f = state.funds.find(x => x.id === row.dataset.bFund);
+      if (!f) return;
+      closeModal();
+      openDepositModal(f);
+    });
+  });
+}
+
+// ---------- ОТЧЁТ ЗА МЕСЯЦ (PDF / ПЕЧАТЬ) ----------
+function buildReportHtml(ym){
+  const ms = ensureMonth(ym);
+  const income = totalIncome(ym);
+  const allocated = totalAllocated(ym);
+  const free = income - allocated;
+  const spent = totalExpenses(ym);
+  const fundsTotal = state.funds.reduce((s,f) => s + currentBalance(f), 0);
+  let totalPlan = 0;
+  let totalMissed = 0;
+
+  const incomesListHtml = ms.incomes.length
+    ? ms.incomes.map(i => `${esc(i.title)}: ${fmt(i.amount)}`).join(" · ")
+    : "нет";
+
+  let fundRows = "";
+  getGroups().forEach(g => {
+    const funds = state.funds.filter(f => f.groupId === g.id);
+    if (!funds.length) return;
+    let gPlan = 0, gAlloc = 0, gMissed = 0, gBal = 0;
+    const rows = funds.map(f => {
+      const plan = currentPlan(f);
+      const alloc = Number((ms.allocations || {})[f.id] || 0);
+      const missed = Math.max(0, plan - alloc);
+      const bal = currentBalance(f);
+      gPlan += plan; gAlloc += alloc; gMissed += missed; gBal += bal;
+      return `<tr>
+        <td>${esc(f.name)}</td>
+        <td class="num">${fmt(plan)}</td>
+        <td class="num">${fmt(alloc)}</td>
+        <td class="num" style="color:${missed > 0.5 ? '#b91c1c' : '#666'}">${missed > 0.5 ? '− ' + fmt(missed) : '0 ₽'}</td>
+        <td class="num" style="font-weight:700;color:${bal < -0.5 ? '#b91c1c' : '#0f9d74'}">${fmtSigned(bal, false)}</td>
+      </tr>`;
+    }).join("");
+
+    totalPlan += gPlan;
+    totalMissed += gMissed;
+
+    fundRows += `<tr class="grp-row">
+      <td>${esc(g.title)}</td>
+      <td class="num">${fmt(gPlan)}</td>
+      <td class="num">${fmt(gAlloc)}</td>
+      <td class="num" style="color:${gMissed > 0.5 ? '#b91c1c' : '#666'}">${gMissed > 0.5 ? '− ' + fmt(gMissed) : '0 ₽'}</td>
+      <td class="num">${fmtSigned(gBal, false)}</td>
+    </tr>` + rows;
+  });
+
+  const fundMap = {};
+  state.funds.forEach(f => fundMap[f.id] = f.name);
+  const expRowsHtml = ms.expenses.length
+    ? [...ms.expenses].reverse().map(e => `<tr>
+        <td>${esc(e.date || '—')}</td>
+        <td>${esc(fundMap[e.fundId] || e.fundId)}</td>
+        <td class="num">− ${fmt(e.amount)}</td>
+        <td>${esc(e.comment || '')}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="4" style="color:#777">Расходов за этот месяц нет</td></tr>`;
+
+  return `<div class="report-wrap">
+    <div class="report-head">
+      <div class="report-brand">
+        <div class="r-logo">${EMBLEM_SVG_SMALL.replace(/id="lgR"/g, 'id="lgR-' + Math.random().toString(36).slice(2,6) + '"').replace(/url\(#lgR\)/g, (m) => m.replace('#lgR', '#lgR-' + 'x'))}</div>
+        <div>
+          <div class="report-title">Мои финансы</div>
+          <div class="report-sub">Отчёт за месяц: ${monthLabelFull(ym)}</div>
+        </div>
+      </div>
+      <div class="report-meta">
+        Дата расчёта: ${formatRuDate(asOfDate())}<br>
+        Сформировано: ${formatRuDate(new Date())}
+      </div>
+    </div>
+
+    <div class="report-cards">
+      <div class="report-card">
+        <div class="rc-label">Доходы за месяц</div>
+        <div class="rc-val">${fmt(income)}</div>
+        <div class="rc-sub">${incomesListHtml}</div>
+      </div>
+      <div class="report-card">
+        <div class="rc-label">Распределено в фонды</div>
+        <div class="rc-val">${fmt(allocated)}</div>
+        <div class="rc-sub">Свободно (не распределено): <strong>${fmt(free)}</strong></div>
+      </div>
+      <div class="report-card">
+        <div class="rc-label">План на месяц / недобор</div>
+        <div class="rc-val">${fmt(totalPlan)}</div>
+        <div class="rc-sub" style="color:${totalMissed > 0.5 ? '#b91c1c' : '#666'}">Не отложено: <strong>${totalMissed > 0.5 ? '− ' + fmt(totalMissed) : '0 ₽'}</strong></div>
+      </div>
+      <div class="report-card">
+        <div class="rc-label">Накоплено в фондах / потрачено</div>
+        <div class="rc-val" style="color:${fundsTotal < -0.5 ? '#b91c1c' : '#0f9d74'}">${fmtSigned(fundsTotal, false)}</div>
+        <div class="rc-sub">Потрачено за месяц: <strong>${fmt(spent)}</strong></div>
+      </div>
+    </div>
+
+    <div class="report-section-title">План, взносы и накопления по фондам</div>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Группа / Фонд</th>
+          <th class="num">План</th>
+          <th class="num">Внесено</th>
+          <th class="num">Не отложено (−)</th>
+          <th class="num">В фонде</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${fundRows}
+        <tr class="total-row">
+          <td>ИТОГО</td>
+          <td class="num">${fmt(totalPlan)}</td>
+          <td class="num">${fmt(allocated)}</td>
+          <td class="num" style="color:${totalMissed > 0.5 ? '#b91c1c' : '#333'}">${totalMissed > 0.5 ? '− ' + fmt(totalMissed) : '0 ₽'}</td>
+          <td class="num">${fmtSigned(fundsTotal, false)}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="report-section-title">Расходы за ${monthLabelFull(ym).toLowerCase()}</div>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th style="width:90px">Дата</th>
+          <th>Фонд / статья</th>
+          <th class="num" style="width:100px">Сумма</th>
+          <th>Комментарий</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${expRowsHtml}
+      </tbody>
+    </table>
+
+    <div class="report-foot">
+      <span>Мои финансы · семейный учёт</span>
+      <span>Всего расходов за месяц: ${fmt(spent)}</span>
+    </div>
+  </div>`;
+}
+
+function loadScriptOnce(src){
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) {
+      resolve();
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error("Не удалось загрузить " + src));
+    document.head.appendChild(s);
+  });
+}
+
+function printReport(ym){
+  const printEl = document.getElementById("print-report");
+  printEl.innerHTML = buildReportHtml(ym);
+  const oldTitle = document.title;
+  document.title = `Мои финансы — Отчёт за ${monthLabelFull(ym)}`;
+  window.print();
+  setTimeout(() => { document.title = oldTitle; }, 1000);
+}
+
+async function downloadPdfReport(ym){
+  const okBtn = document.getElementById("modal-ok");
+  const oldText = okBtn.textContent;
+  okBtn.disabled = true;
+  okBtn.textContent = "Готовим PDF…";
+  try {
+    await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    if (!window.html2canvas || !window.jspdf) throw new Error("PDF-библиотеки не загрузились");
+
+    const capture = document.getElementById("report-capture");
+    if (!capture) throw new Error("Отчёт не найден");
+
+    const canvas = await window.html2canvas(capture, {
+      scale: 2,
+      backgroundColor: "#ffffff",
+      useCORS: true,
+      logging: false
+    });
+    const imgData = canvas.toDataURL("image/png");
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+    const pageW = 210, pageH = 297;
+    const margin = 10;
+    const imgW = pageW - margin * 2;
+    const imgH = (canvas.height * imgW) / canvas.width;
+
+    let heightLeft = imgH;
+    let position = margin;
+    pdf.addImage(imgData, "PNG", margin, position, imgW, imgH);
+    heightLeft -= (pageH - margin * 2);
+
+    while (heightLeft > 0) {
+      position = heightLeft - imgH + margin;
+      pdf.addPage();
+      pdf.addImage(imgData, "PNG", margin, position, imgW, imgH);
+      heightLeft -= (pageH - margin * 2);
+    }
+
+    const fname = `Мои_финансы_Отчет_${ym}.pdf`;
+    pdf.save(fname);
+  } catch (e) {
+    console.warn("PDF generation fallback to print:", e);
+    alert("Не удалось скачать файл напрямую. Откроем окно печати — там можно выбрать «Сохранить в PDF».");
+    printReport(ym);
+  } finally {
+    okBtn.disabled = false;
+    okBtn.textContent = oldText || "⬇ Скачать PDF";
+  }
+}
+
+function openReportModal(){
+  const ym = curYm();
+  const html =
+    `<div class="report-actions-bar">
+      <button class="btn btn-amber btn-sm" type="button" id="rep-btn-pdf">⬇ Скачать PDF-файл</button>
+      <button class="btn btn-light btn-sm" type="button" id="rep-btn-print">🖨 Печать / Сохранить в PDF (iPhone)</button>
+    </div>
+    <div class="small muted" style="margin-bottom:8px">
+      На iPhone: можно нажать «Печать / Сохранить в PDF», затем в меню печати выбрать «Сохранить в PDF» или «Поделиться».
+    </div>
+    <div id="report-capture">${buildReportHtml(ym)}</div>`;
+
+  openModal(`Отчёт за ${monthLabelFull(ym)}`, html, () => downloadPdfReport(ym), {
+    wide: true,
+    okText: "⬇ Скачать PDF",
+    cancelText: "Закрыть"
+  });
+
+  document.getElementById("rep-btn-pdf")?.addEventListener("click", () => downloadPdfReport(ym));
+  document.getElementById("rep-btn-print")?.addEventListener("click", () => printReport(ym));
+}
+
 function openIncomeModal(inc){
   const isEdit = !!inc;
   openModal(isEdit ? "Редактировать доход" : "Новый доход",
-    `<label>Название</label><input id="inp-inc-title" type="text" value="${esc(inc ? inc.title : 'Премия')}">` +
-    `<label>Сумма (₽)</label><input id="inp-inc-amount" type="number" value="${inc ? inc.amount : 10000}" min="1">`,
+    `<label>Название</label><input id="inp-inc-title" type="text" value="${esc(inc ? inc.title : '')}" placeholder="Например, Зарплата">` +
+    `<label>Сумма (₽)</label><input id="inp-inc-amount" type="number" value="${inc ? inc.amount : ''}" min="1" placeholder="0">`,
     () => {
       const title = document.getElementById("inp-inc-title").value.trim() || "Доход";
       const amount = Number(document.getElementById("inp-inc-amount").value) || 0;
@@ -1092,13 +1656,13 @@ function openExpenseModal(exp){
     gf.forEach(f => {
       const bal = Math.round(currentBalance(f));
       const sel = exp && exp.fundId === f.id ? " selected" : "";
-      options += `<option value="${f.id}"${sel}>${esc(f.name)} (в фонде: ${fmt(bal)})</option>`;
+      options += `<option value="${f.id}"${sel}>${esc(f.name)} (в фонде: ${fmtSigned(bal, true)})</option>`;
     });
     options += `</optgroup>`;
   });
   openModal(isEdit ? "Редактировать расход" : "Зафиксировать расход",
     `<label>Фонд / статья</label><select id="inp-exp-fund">${options}</select>` +
-    `<label>Сумма (₽)</label><input id="inp-exp-amount" type="number" value="${exp ? exp.amount : 1000}" min="1">` +
+    `<label>Сумма (₽)</label><input id="inp-exp-amount" type="number" value="${exp ? exp.amount : ''}" min="1" placeholder="0">` +
     `<label>Комментарий</label><input id="inp-exp-comment" type="text" value="${esc(exp ? (exp.comment || '') : '')}" placeholder="например, Пятёрочка">`,
     () => {
       const fundId = document.getElementById("inp-exp-fund").value;
@@ -1128,13 +1692,26 @@ function openDepositModal(fund){
   const alloc = Number((ms.allocations || {})[fund.id] || 0);
   const free = freeNow();
   const bal = currentBalance(fund);
+  const need = Math.max(0, plan - alloc);
   const isGoal = fund.mode === "goal";
   const target = isGoal ? Number(fund.target || 0) : 0;
   const maxAlloc = alloc + Math.max(0, free);
 
+  let goalCalcHtml = '';
+  if (isGoal) {
+    const remaining = Math.max(0, target - balanceBeforeCurrent(fund));
+    const ml = monthsLeftFor(f, asOfDate());
+    goalCalcHtml = `<p class="small muted">Расчёт: осталось <strong>${fmt(remaining)}</strong> на <strong>${ml} мес.</strong> → план <strong>${fmt(plan)} ₽/мес.</strong>` +
+      (alloc > 0 ? ` (внесено в этом месяце ${fmt(alloc)})` : '') + `</p>`;
+  }
+
   openModal("Фонд: " + fund.name,
-    `<p class="small muted">${esc(eventInfo(fund))} · Накоплено: <strong>${fmt(bal)}</strong>${isGoal ? ' / ' + fmt(target) : ''}</p>` +
-    `<p class="small">План на месяц: <strong>${fmt(plan)}</strong> · Свободно в месяце: <strong>${fmt(free)}</strong></p>` +
+    `<p class="small muted">${esc(eventInfo(fund))} · Накоплено: <strong>${fmtSigned(bal, false)}</strong>${isGoal ? ' / ' + fmt(target) : ''}</p>` +
+    goalCalcHtml +
+    `<p class="small">План на месяц: <strong>${fmt(plan)}</strong>` +
+      (need > 0.5 ? ` · <span class="red">не отложено: − ${fmt(need)}</span>` : ' · <span class="green">взнос сделан ✓</span>') +
+      `</p>` +
+    `<p class="small">Свободно в месяце: <strong>${fmt(free)}</strong></p>` +
     `<label>Внесено в этом месяце (₽)</label>` +
     `<input id="inp-dep-alloc" type="number" min="0" step="1" value="${alloc}">` +
     `<p class="small muted">Можно изменить сумму взноса за этот месяц (максимум ${fmt(maxAlloc)}).</p>` +
@@ -1381,6 +1958,10 @@ function renderForecast(){
 }
 
 // ---------- ОБРАБОТЧИКИ ----------
+document.getElementById("top-funds-stat").addEventListener("click", openFundsBreakdownModal);
+document.getElementById("ov-funds-card").addEventListener("click", openFundsBreakdownModal);
+document.getElementById("btn-pdf-report").addEventListener("click", openReportModal);
+
 document.getElementById("btn-income").addEventListener("click", () => openIncomeModal(null));
 document.getElementById("btn-income-2").addEventListener("click", () => openIncomeModal(null));
 document.getElementById("m-btn-income").addEventListener("click", () => openIncomeModal(null));
